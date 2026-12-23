@@ -1,332 +1,104 @@
 [
-  {
-    "q": "Suyun özgül ısısının yüksek olması aşağıdakilerden hangisine doğrudan katkı sağlar?",
-    "options": [
-      "Hücre zarında fosfolipit tabakasının oluşmasına",
-      "Kıyı ve sucul ekosistemlerde sıcaklık dalgalanmalarının sınırlanmasına",
-      "DNA molekülünde hidrojen bağlarının kopmasına",
-      "Nişastanın hücre içinde çözünmesine"
-    ],
-    "answer": 1,
-    "topic": "Canlıların Temel Bileşenleri"
-  },
-  {
-    "q": "Aşağıdaki karbonhidrat çiftlerinden hangisinin ikisi de hayvan hücrelerinde sentezlenebilir?",
-    "options": [
-      "Selüloz — Laktoz",
-      "Nişasta — Glikojen",
-      "Glikojen — Laktoz",
-      "Maltoz — Kitin"
-    ],
-    "answer": 2,
-    "topic": "Karbonhidratlar"
-  },
-  {
-    "q": "Proteinlerin üç boyutlu yapısının bozulması (denatürasyon) sürecinde aşağıdakilerden hangisi genellikle değişmez?",
-    "options": [
-      "Biyolojik işlevi",
-      "Peptit bağlarıyla kurulu amino asit dizilimi",
-      "Çözünürlük durumu",
-      "Substrata bağlanma yeteneği"
-    ],
-    "answer": 1,
-    "topic": "Proteinler"
-  },
-  {
-    "q": "Doymuş yağ asitleri ile doymamış yağ asitleri karşılaştırıldığında hangisi doğrudur?",
-    "options": [
-      "Doymuş yağ asitlerinde karbonlar arasında çift bağ bulunur.",
-      "Doymamış yağ asitleri oda sıcaklığında genellikle sıvıdır.",
-      "Trigliserit oluşumunda yağ asitleri gliserolle glikozit bağı kurar.",
-      "Kolesterol bir nötral yağ (trigliserit) çeşididir."
-    ],
-    "answer": 1,
-    "topic": "Lipitler"
-  },
-  {
-    "q": "Bir enzimin çalışma hızını artırmak için ortama yalnızca substrat eklenmeye devam edilirse grafiğin yataylaşmasının temel nedeni nedir?",
-    "options": [
-      "Enzimlerin kalıcı olarak denatüre olması",
-      "Aktif bölgelerin tamamen substratla dolması",
-      "Aktivasyon enerjisinin sıfıra inmesi",
-      "Ortamdaki suyun tükenmesi"
-    ],
-    "answer": 1,
-    "topic": "Enzimler"
-  },
-  {
-    "q": "Aşağıdaki vitaminlerden hangisi suda çözünür ve fazlası idrarla atılabildiği için vücutta genellikle aşırı birikmez?",
-    "options": [
-      "A vitamini",
-      "D vitamini",
-      "C vitamini",
-      "K vitamini"
-    ],
-    "answer": 2,
-    "topic": "Vitaminler"
-  },
-  {
-    "q": "Nükleik asitlerle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
-    "options": [
-      "RNA'da timin bazı bulunur.",
-      "DNA'da deoksiriboz şekeri yer alır.",
-      "ATP bir nükleik asit polimeridir.",
-      "Urasil bazına DNA yapısında da rastlanır."
-    ],
-    "answer": 1,
-    "topic": "Nükleik Asitler"
-  },
-  {
-    "q": "İnorganik maddelerle ilgili hangisi yanlıştır?",
-    "options": [
-      "Canlılar tarafından sentezlenemezler; dışarıdan alınırlar.",
-      "Enerji verici olarak kullanılmazlar.",
-      "Sindirilmeden hücre zarından geçebilirler.",
-      "Temel iskeletleri karbon-hidrojen zincirlerinden oluşur."
-    ],
-    "answer": 3,
-    "topic": "İnorganik Bileşikler"
-  },
-  {
-    "q": "ATP molekülünün hidrolizi sonucu açığa çıkan enerji hangi olayda doğrudan kullanılamaz?",
-    "options": [
-      "Kas kasılması",
-      "Aktif taşıma",
-      "Sinirsel iletim",
-      "Fotosentezin ışıkta gerçekleşen fotoliz tepkimesi"
-    ],
-    "answer": 3,
-    "topic": "ATP"
-  },
-  {
-    "q": "Dehidrasyon sentezi ile hidroliz tepkimelerinin ortak özelliği aşağıdakilerden hangisidir?",
-    "options": [
-      "İkisinin de hücre dışında gerçekleşmesi",
-      "İkisinde de enzimlerin görev alması",
-      "İkisinde de ATP harcanması",
-      "İkisinde de su açığa çıkması"
-    ],
-    "answer": 1,
-    "topic": "Metabolizma"
-  },
-  {
-    "q": "Ökaryot ve prokaryot hücrelerin ortak özelliklerinden biri aşağıdakilerden hangisidir?",
-    "options": [
-      "Zarlı organel bulundurma",
-      "Ribozom aracılığıyla protein sentezleme",
-      "Doğrusal DNA taşıma",
-      "Mitokondride ATP üretme"
-    ],
-    "answer": 1,
-    "topic": "Hücre Yapısı"
-  },
-  {
-    "q": "Granüllü endoplazmik retikulumun temel görevi nedir?",
-    "options": [
-      "Steroit lipit sentezi",
-      "Salgılanacak veya zar yapısına katılacak proteinlerin üretimi ve taşınması",
-      "Hidrojen peroksitin parçalanması",
-      "İğ ipliklerinin organize edilmesi"
-    ],
-    "answer": 1,
-    "topic": "Hücre Organelleri"
-  },
-  {
-    "q": "Golgi aygıtının işlevi aksayan bir hücrede öncelikle hangi durum gözlenir?",
-    "options": [
-      "Glikoprotein paketleme ve salgılamanın aksaması",
-      "DNA replikasyonunun durması",
-      "Klorofil üretiminin artması",
-      "Kromozomların eşlenememesi"
-    ],
-    "answer": 0,
-    "topic": "Hücre Organelleri"
-  },
-  {
-    "q": "Peroksizom organeliyle ilgili aşağıdaki ifadelerden hangisi doğrudur?",
-    "options": [
-      "Yalnızca hayvan hücrelerinde bulunur.",
-      "Katalaz enzimiyle hidrojen peroksiti zararsız ürünlere dönüştürür.",
-      "Kendi genetik materyali yoktur ama fotosentez yapar.",
-      "Hücre içi sindirim kofulu oluşturur."
-    ],
-    "answer": 1,
-    "topic": "Hücre Organelleri"
-  },
-  {
-    "q": "Hipertonik ortama bırakılan bir bitki hücresinde plazmoliz gerçekleşirken aşağıdakilerden hangisi görülür?",
-    "options": [
-      "Turor basıncının artması",
-      "Hücre zarının çeperden uzaklaşması",
-      "Hücrenin patlaması (hemoliz)",
-      "Koful hacminin hızla büyümesi"
-    ],
-    "answer": 1,
-    "topic": "Ozmoz ve Plazmoliz"
-  },
-  {
-    "q": "Kolaylaştırılmış difüzyonun basit difüzyondan temel farkı nedir?",
-    "options": [
-      "ATP harcanarak yapılması",
-      "Düşük yoğunluktan yüksek yoğunluğa gerçekleşmesi",
-      "Taşıyıcı protein ve kanal kullanması",
-      "Yalnızca gaz moleküllerinde görülmesi"
-    ],
-    "answer": 2,
-    "topic": "Madde Geçişleri"
-  },
-  {
-    "q": "Endositoz olayında aşağıdakilerden hangisi gerçekleşmez?",
-    "options": [
-      "Koful oluşumu",
-      "Hücre zarının yüzey alanının geçici azalması",
-      "Taşıyıcı enzimlerin görev alması",
-      "Çeperli bitki hücrelerinde doğrudan gerçekleşebilmesi"
-    ],
-    "answer": 3,
-    "topic": "Madde Geçişleri"
-  },
-  {
-    "q": "Aktif taşıma ile ilgili ifadelerden hangisi doğrudur?",
-    "options": [
-      "Canlı hücrelerde gerçekleşir ve ATP tüketir.",
-      "Yoğunluk farkı eşitlenince durmaz, tersine döner.",
-      "Sadece su moleküllerinin geçişini sağlar.",
-      "Cansız zar sistemlerinde de gözlenir."
-    ],
-    "answer": 0,
-    "topic": "Madde Geçişleri"
-  },
-  {
-    "q": "Mitokondri ve kloroplastın ortak özelliklerinden biri hangisidir?",
-    "options": [
-      "Oksijenli solunumla ATP üretme",
-      "Çift zarlı yapıya ve kendine özgü DNA/ribozoma sahip olma",
-      "Işık enerjisini kimyasal bağ enerjisine çevirme",
-      "Tüm ökaryotik canlılarda bulunma"
-    ],
-    "answer": 1,
-    "topic": "Organeller"
-  },
-  {
-    "q": "Hücre iskeleti elemanlarından mikrotübüllerin görevleri arasında hangisi yer alır?",
-    "options": [
-      "Hücre bölünmesinde kromozomların hareketi",
-      "Selüloz liflerinin hidrolizi",
-      "Glikojen depolama",
-      "Oksijen bağlama"
-    ],
-    "answer": 0,
-    "topic": "Hücre İskeleti"
-  },
-  {
-    "q": "Mitoz bölünme sonucunda oluşan yavru hücrelerle ilgili hangisi doğrudur?",
-    "options": [
-      "Kromozom sayıları ana hücrenin yarısıdır.",
-      "Krossing-over her durumda zorunlu olarak gerçekleşir.",
-      "Genetik yapıları genellikle ana hücreyle aynıdır.",
-      "Sadece üreme ana hücrelerinde görülür."
-    ],
-    "answer": 2,
-    "topic": "Mitoz"
-  },
-  {
-    "q": "Mayoz bölünmenin kalıtsal çeşitliliğe katkı sağlayan temel olaylarından biri hangisidir?",
-    "options": [
-      "Sitokinezde ara lamel oluşumu",
-      "Profaz I'de homolog kromozomlar arasında parça değişimi",
-      "Telofaz II'de çekirdek zarının yeniden oluşması",
-      "İnterfazda ATP sentezi"
-    ],
-    "answer": 1,
-    "topic": "Mayoz"
-  },
-  {
-    "q": "AaBb genotipli bir bireyin oluşturabileceği en fazla gamet çeşidi sayısı kaçtır (bağımsız genler)?",
-    "options": [
-      "2",
-      "4",
-      "6",
-      "8"
-    ],
-    "answer": 1,
-    "topic": "Kalıtım"
-  },
-  {
-    "q": "X kromozomuna bağlı çekinik bir özellik bakımından taşıyıcı anne ile sağlıklı babanın kız çocuğunun bu özelliği gösterme olasılığı nedir?",
-    "options": [
-      "0",
-      "1/4",
-      "1/2",
-      "1"
-    ],
-    "answer": 0,
-    "topic": "Eşeye Bağlı Kalıtım"
-  },
-  {
-    "q": "Eş baskınlık görülen bir karakterde heterozigot bireyin fenotipi nasıl ifade edilir?",
-    "options": [
-      "Baskın alelin etkisi tek başına görülür.",
-      "İki alelin fenotipi ara bir formda karışır.",
-      "Her iki alelin özelliği de birlikte ortaya çıkar.",
-      "Çekinik alel tamamen susturulur."
-    ],
-    "answer": 2,
-    "topic": "Kalıtım"
-  },
-  {
-    "q": "Bir besin zincirinde üreticiden son tüketiciye doğru gidildikçe genellikle hangisi azalır?",
-    "options": [
-      "Birey başına biyolojik birikim",
-      "Aktarılan toplam enerji miktarı",
-      "Zehirli madde yoğunluğu",
-      "Avcıların hareket hızı"
-    ],
-    "answer": 1,
-    "topic": "Ekoloji"
-  },
-  {
-    "q": "Saprofit (ayrıştırıcı) organizmaların ekosistemdeki en kritik işlevi nedir?",
-    "options": [
-      "Güneş ışığını doğrudan glikoza çevirmek",
-      "Organik atıkları inorganik maddelere dönüştürerek madde döngüsünü sürdürmek",
-      "Oksijen tüketimini tamamen durdurmak",
-      "Yalnızca otçul beslenmeyi sağlamak"
-    ],
-    "answer": 1,
-    "topic": "Madde Döngüleri"
-  },
-  {
-    "q": "İki farklı türün aynı habitatta benzer kaynaklar için yarışması durumunda hangi kavram öne çıkar?",
-    "options": [
-      "Kommensalizm",
-      "Rekabet (ekolojik niş örtüşmesi)",
-      "Mutualizm",
-      "Saprofitlik"
-    ],
-    "answer": 1,
-    "topic": "Komünite Ekolojisi"
-  },
-  {
-    "q": "Biyolojik çeşitliliğin azalması aşağıdakilerden hangisine yol açabilir?",
-    "options": [
-      "Ekosistemin değişimlere karşı dayanıklılığının düşmesine",
-      "Topraktaki mineral çeşitliliğinin artmasına",
-      "Besin ağlarının karmaşıklığının yükselmesine",
-      "İstilacı türlerin etkisinin sıfırlanmasına"
-    ],
-    "answer": 0,
-    "topic": "Biyoçeşitlilik"
-  },
-  {
-    "q": "Azot döngüsünde atmosferdeki serbest azotu bitkilerin kullanabileceği formlara bağlayan canlı grubu hangisidir?",
-    "options": [
-      "Azot bağlayıcı bakteriler",
-      "Virüsler",
-      "Yalnızca mantarlar",
-      "Otçul memeliler"
-    ],
-    "answer": 0,
-    "topic": "Azot Döngüsü"
-  }
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Suyun öz ısısının yüksek olmasının canlılar için temel sonucu nedir?","options":["Vücut sıcaklığının ani değişimlerden korunması","Hücre zarından difüzyonun durması","Enzimlerin pH bağımlılığının yok olması","ATP sentezinin mitokondrisiz gerçekleşmesi"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Glikoz, maltoz ve nişasta için ortak olan özellik hangisidir?","options":["Glikozit bağı içermeleri","Dehidrasyon senteziyle oluşmaları","Karbon, hidrojen ve oksijen atomları bulundurmaları","Hücre duvarının yapısına katılmaları"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Doymuş yağ asitleri ile doymamış yağ asitlerini ayıran temel fark nedir?","options":["Gliserol içermemeleri","Karbon atomları arasında çift bağ bulunması","Suda tamamen çözünmeleri","Peptit bağı taşımaları"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Proteinlerin üç boyutlu yapısının bozulması (denatürasyon) sırasında hangisi genellikle korunur?","options":["Birincil (primer) amino asit dizilimi","Enzim substrat uyumu","Hidrojen bağlarının tamamı","Aktif bölgenin şekli"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Enzimlerin çalışmasını hızlandıran faktörlerle ilgili hangisi doğrudur?","options":["Substrat yüzeyi arttıkça tepkime hızı sınırsız artar","Optimal sıcaklığın üstünde yapı bozulabilir","Enzimler tepkime sonunda tükenir","Aktivasyon enerjisini yükseltirler"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Aşağıdaki vitaminlerden hangisi yağda çözünür ve karaciğerde depolanabilir?","options":["C vitamini","B1 vitamini","D vitamini","B12 vitamini"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Nükleotitlerin yapısında aşağıdakilerden hangisi bulunmaz?","options":["Azotlu organik baz","Beş karbonlu şeker","Fosfat grubu","Peptit bağı"],"answer":3},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"ATP molekülünün hidrolizi sonucu açığa çıkan enerji doğrudan hangisinde kullanılmaz?","options":["Aktif taşıma","Kas kasılması","Biyosentez tepkimeleri","Pasif difüzyon"],"answer":3},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Ökaryot bir hücrede zarlı organel bulunmaması hangi durumu gösterir?","options":["Bilginin hatalı olduğu","Bunun prokaryot hücre olduğu","Ribozom taşımadığı","DNA'sının olmadığı"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Hücre zarındaki akıcı-mozaik modelde kanal proteinlerinin temel görevi nedir?","options":["DNA eşlemesi yapmak","Madde geçişine aracılık etmek","Yağ asidi sentezlemek","Lizozom enzimi üretmek"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Hipertonik ortama bırakılan bir bitki hücresinde hangisi gözlenir?","options":["Plazmoliz","Hemoliz","Turgor basıncının maksimuma çıkması","Endositoz hızının artması"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Aktif taşıma ile kolaylaştırılmış difüzyonun ortak özelliği nedir?","options":["ATP harcanması","Taşıyıcı protein kullanılması","Madde geçişinin az yoğundan çoka olması","Sadece prokaryotlarda görülmesi"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Fagositoz hangi hücrelerde gerçekleşemez?","options":["Amip","Akyuvar","Çeperli bitki hücresi","Makrofaj"],"answer":2},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Lizozom faaliyeti bozulan bir hayvanda hangisinin birikmesi beklenir?","options":["Selüloz lifleri","Hücresel atık ve makromoleküller","Klorofil pigmenti","Nişasta granülleri"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Mitokondri ve kloroplastın ortak özelliklerinden biri hangisidir?","options":["Kendi DNA ve ribozomlarına sahip olmaları","Sadece oksijensiz solunum yapmaları","Selüloz çeperle çevrilmeleri","Koful oluşturmaları"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Endoplazmik retikulumun granüllü kısmında yoğun olarak sentezlenen molekül hangisidir?","options":["Steroit hormonlar","Salgı ve zar proteinleri","Glikojen","Trigliserit"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"İkili (binominal) adlandırmada ilk kelime neyi ifade eder?","options":["Tür","Cins","Familya","Takım"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Aynı takımda yer alan iki canlının kesinlikle aynı olduğu basamak hangisidir?","options":["Cins","Tür","Sınıf","Varyete"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Arkelerin bakterilerden ayırt edilmesinde hangisi dikkate alınır?","options":["Tek hücreli olmaları","Ekstrem koşullara uyum ve zar lipitleri","Ribozom taşımaları","Hücre zarı bulunması"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Virüslerle ilgili aşağıdaki ifadelerden hangisi doğrudur?","options":["Kendi ATP'lerini üretirler","Antibiyotiklerden doğrudan etkilenirler","Zorunlu hücre içi parazitlerdir","Ribozom organeline sahiptirler"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Mantarlar âlemi için hangisi doğrudur?","options":["Kloroplast taşırlar","Hücre duvarlarında kitin bulunur","Holozoik beslenirler","Prokaryot yapıdadırlar"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"İnterfaz evresinde aşağıdakilerden hangisi gerçekleşir?","options":["Kardeş kromatitlerin ayrılması","DNA replikasyonu","Sitokinez","Tetrat oluşumu"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Mitoz bölünmenin anafaz evresinde ne olur?","options":["Homolog kromozomlar ayrılır","Kardeş kromatitler zıt kutuplara çekilir","Çekirdek zarı yeniden oluşur","Kromozomlar ekvator düzlemine dizilir"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Mayoz I'de görülen krossing-over olayının temel sonucu nedir?","options":["Kromozom sayısının iki katına çıkması","Genetik çeşitliliğin artması","Sitokinezin engellenmesi","Mitozun hızlanması"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"2n = 24 kromozomlu bir hücrenin mayoz bölünmesi sonucu oluşan hücrelerin kromozom sayısı kaçtır?","options":["24","12","48","6"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"Fenotip oranı 3:1 olan monohibrit çaprazlamada ata bireylerin genotipi nedir?","options":["AA x aa","Aa x Aa","AA x AA","aa x aa"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"AB kan gruplu bir bireyde hangi antijenler bulunur?","options":["Yalnız A","Yalnız B","A ve B","Hiçbiri"],"answer":2},
+  {"level":"TYT","topic":"Kalıtım","q":"X kromozomuna bağlı çekinik bir hastalık için hangisi doğrudur?","options":["Erkeklerde görülme olasılığı dişilerden düşüktür","Hasta babanın tüm kız çocukları taşıyıcıdır","Otozomal dominant kalıtılır","Y kromozomuyla taşınır"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"Eş baskınlık durumunda heterozigot bireyde hangisi görülür?","options":["Yalnız baskın alel fenotipi","Her iki alelin etkisi birlikte","Ara fenotip","Alellerin birbirini baskılaması"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"DNA'da sitozin oranı %20 ise adenin oranı kaçtır?","options":["%20","%30","%40","%60"],"answer":1},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Bir ekosistemde ayrıştırıcıların (saprofit) ortadan kalkması ilk olarak neyi aksatır?","options":["Madde döngülerini","Güneş ışığının gelişini","Yerçekimini","Ozon tabakasını"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Besin piramidinde üst basamaklara çıkıldıkça hangisi azalır?","options":["Biyolojik birikim","Aktarılan enerji miktarı","Zehirli madde yoğunluğu","Avcı başına düşen besin rekabeti"],"answer":1},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Azot döngüsünde nitrat tuzlarını serbest azot gazına dönüştüren süreç hangisidir?","options":["Nitrifikasyon","Denitrifikasyon","Fiksasyon","Fotosentez"],"answer":1},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"İki farklı türün aynı sınırlı kaynak için yarışması hangi ilişki türüdür?","options":["Mutualizm","Kommensalizm","Türler arası rekabet","Parazitizm"],"answer":2},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Biyolojik çeşitliliğin azalmasına doğrudan katkı sağlayan etken hangisidir?","options":["Habitat parçalanması","Tohum bankaları","Koruma alanları","Sürdürülebilir ormancılık"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Selüloz molekülünün insan sindirim kanalında sindirilememesinin nedeni nedir?","options":["Glikoz içermemesi","İnsanda selülaz enziminin bulunmaması","İnorganik yapıda olması","Suda çözünmesi"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Aşağıdaki lipit çeşitlerinden hangisi enerji verici olarak öncelikli kullanılmaz?","options":["Trigliserit","Fosfolipit","Steroit","Yağ asidi"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Tampon çözeltilerin canlılardaki temel işlevi nedir?","options":["pH dengesini korumak","Enzim sayısını artırmak","Oksijen taşımak","DNA'yı onarmak"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Osmoz olayı hangi şartta gerçekleşir?","options":["Yarı geçirgen zar ve derişiklik farkı","ATP ve ribozom","Kofullu yutma","Aktif pompa"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Sentrozom organeli hangi hücrelerde bulunur?","options":["Tüm bitkilerde","Hayvan hücrelerinin çoğunda","Sadece bakterilerde","Olgun alyuvarlarda"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Golgi aygıtının temel görevlerinden biri hangisidir?","options":["Paketleme ve salgı oluşturma","Protein sentezi başlatma","Oksidatif fosforilasyon","DNA replikasyonu"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Peroksizom organelinin tipik özelliği nedir?","options":["Hidrojen peroksiti parçalaması","Selüloz üretmesi","Klorofil bulundurması","Kromozom taşıması"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Omurgalılar şubesinde akciğer solunumu yapabilen sınıflar hangileridir?","options":["Sadece balıklar","Sürüngenler, kuşlar ve memeliler","Sadece kurbağalar","Hiçbiri"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Kuşların memelilerden ayrılan tipik özelliklerinden biri hangisidir?","options":["Sıcakkanlı olmaları","Tüylere sahip olmaları","Dört odacıklı kalpleri","Akciğer solunumu"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Sitokinez bitki hücrelerinde nasıl gerçekleşir?","options":["Boğumlanarak","Ara lamel (hücre plağı) oluşarak","Kromozom eriyerek","Mitoz durarak"],"answer":1},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Eşeyli üreyen canlılarda mayoz ve döllenmenin ortak sonucu nedir?","options":["Tür içi kromozom sayısının sabit kalması","Mutasyonların tamamen yok olması","Eşeysiz çoğalmanın artması","Tek hücreli yapı"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Test (kontrol) çaprazlaması hangi amaçla yapılır?","options":["Baskın fenotipli bireyin genotipini belirlemek","Kan grubunu değiştirmek","Mutasyon oluşturmak","Cinsiyeti tersine çevirmek"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Rh- bir annenin Rh+ bir bebeği dünyaya getirmesi durumunda hangisi risk oluşturur?","options":["Kan uyuşmazlığı (eritroblastozis fetalis)","Renk körlüğü","Hemofili","Laktoz intoleransı"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Sürdürülebilirlik açısından ekolojik ayak izinin küçültülmesi ne sağlar?","options":["Doğal kaynakların daha uzun süre korunmasını","Biyoçeşitliliğin azalmasını","Toprak erozyonunun artmasını","Karbon yutaklarının yok olmasını"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Bir popülasyonda doğum + içe göç, ölüm + dışa göçten büyükse popülasyon ne olur?","options":["Büyür","Sıfırlanır","Sadece erkek bireyler kalır","Etkilenmez"],"answer":0}
+],
+[
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"İnorganik bileşiklerle ilgili aşağıdakilerden hangisi doğrudur?","options":["Genellikle karbon ve hidrojeni birlikte içerirler","Canlı vücudunda sentezlenemeyip dışarıdan alınırlar","Sadece enzim yapısına katılırlar","Dehidrasyon tepkimeleriyle polimerleşirler"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Suyun yüzey geriliminin yüksek olması hangi olayda doğrudan rol oynar?","options":["Sucul böceklerin su yüzeyinde yürüyebilmesi","Nişastanın hidrolizi","DNA'nın kendini eşlemesi","Kasların kasılması"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Disakkaritlerin oluşumu sırasında açığa çıkan su molekülü sayısı nasıl bulunur?","options":["Bağ sayısına eşittir","Bağ sayısının iki katıdır","Monomer sayısının iki katıdır","Her zaman 1'dir"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Kolesterol hangi organik molekül grubunda yer alır?","options":["Karbonhidratlar","Proteinler","Steroitle (lipitler)","Nükleik asitler"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Apoenzim ile kofaktörün birleşmesiyle oluşan aktif yapıya ne ad verilir?","options":["Substrat","Holoenzim","İnhibitör","Peptit"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Rekabetçi inhibitörlerin enzim aktivitesini azaltma mekanizması nedir?","options":["Aktif bölgeye bağlanarak substratın yerleşmesini engellemek","Sıcaklığı sıfıra indirmek","Koenzimi parçalamak","Ürünü ATP'ye çevirmek"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Suda çözünen vitaminlerin fazlasının vücutta depolanamamasının sonucu nedir?","options":["Eksiklik belirtilerinin daha hızlı ortaya çıkabilmesi","Kemiklerde birikmesi","Enzimleri kalıcı bozması","Kan pH'ını yükseltmesi"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Hücre zarındaki glikoprotein ve glikolipitlerin temel işlevi nedir?","options":["Hücrenin kimliğini belirleme ve reseptör görevi","ATP üretme","Kromozom paketleme","Selüloz sindirme"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Saf suya bırakılan bir alyuvar hücresinde hangisi gerçekleşir?","options":["Plazmoliz","Hemoliz","Krenasyon","Deplazmoliz"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Kolaylaştırılmış difüzyon için hangisi yanlıştır?","options":["ATP harcanmaz","Taşıyıcı protein görev alır","Madde çok yoğundan az yoğuna geçer","Endositoz kofulu oluşur"],"answer":3},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Pinositoz ile fagositozun ortak özelliği nedir?","options":["Katı partikül yutmaları","ATP harcanması","Sadece bakterilerde görülmesi","Hücre çeperinden geçmeleri"],"answer":1},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Ribozom organeli hangi yapıda bulunmaz?","options":["Mitokondri","Kloroplast","Sitoplazma","Olgun memeli alyuvarı"],"answer":3},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Düz endoplazmik retikulumun görevlerinden biri hangisidir?","options":["Lipit sentezi ve kalsiyum depolama","mRNA okuma","Oksijenli solunum","Selüloz sentezi"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Koful çeşitlerinden kontraktil kofulun temel görevi nedir?","options":["Tatlı su protistalarında fazla suyu atmak","Fotosentez yapmak","Protein sindirmek","DNA onarmak"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Kloroplastta granumların bulunduğu sıvı kısma ne ad verilir?","options":["Matriks","Stroma","Krista","Lümen"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Filogenetik sınıflandırmada hangisi temel alınır?","options":["Sadece yaşadığı ortam","Analog organlar","Homolog organlar ve genetik benzerlik","Harf sırası"],"answer":2},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Kuş kanadı ile böcek kanadı hangi organ grubuna örnektir?","options":["Homolog organ","Analog organ","Körelmiş organ","Vestigial doku"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Bakterilerde endospor oluşumu hangi amaçla gerçekleşir?","options":["Üreme sayısını artırmak","Olumsuz çevre koşullarına dayanmak","Fotosentez hızlandırmak","Konjugasyonu tamamlamak"],"answer":1},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Protista âleminde yer alan öglena için hangisi doğrudur?","options":["Hem ototrof hem heterotrof özellik gösterebilir","Çok hücreli dokulara sahiptir","Kitin çeperi taşır","Çekirdeği yoktur"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Çiçekli bitkilerde iletim demetlerinin bulunması hangi adaptasyonu sağlar?","options":["Boyca uzama ve karasal yaşama uyum","Klorofilsiz yaşama","Hücre zarsız bölünme","Eşeysiz üremenin bitmesi"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Mitoz bölünmenin profaz evresinde hangisi gözlenmez?","options":["İğ ipliklerinin oluşması","Kromatin ipliklerin kısalıp kalınlaşması","Kardeş kromatitlerin kutuplara çekilmesi","Çekirdekçiklerin kaybolması"],"answer":2},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Mayoz bölünmede homolog kromozomların ayrılması hangi evrede olur?","options":["Anafaz I","Metafaz II","Telofaz II","Profaz II"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Eşeysiz üreme çeşitlerinden tomurcuklanma hangi canlıda görülebilir?","options":["Maya mantarı","İnsan","Çam ağacı","Kartal"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Kanserli hücrelerin normal hücrelerden temel farkı nedir?","options":["Kontrolsüz bölünmeleri","DNA taşımamaları","ATP tüketmemeleri","Ribozom içermemeleri"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Rejenerasyonla üreme hangi canlıda gözlenir?","options":["Planarya","Baklagil","Arke","Virüs"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Fenotip ile genotip arasındaki ilişki için hangisi doğrudur?","options":["Genotip + çevre etkileşimi fenotipi belirler","Fenotip her zaman genotipi birebir yansıtır","Çevre genotipi değiştirir","Baskın genler çevreden etkilenmez"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Bağımsız genli AaBb x AaBb çaprazlamasında A_B_ fenotipli birey oranı nedir?","options":["9/16","3/16","1/16","12/16"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"O kan gruplu bir çocuğun anne ve babası için hangisi kesinlikle yanlıştır?","options":["Her ikisi heterozigot A ve B olabilir","Biri AB kan grubu olabilir","Her ikisi O olabilir","Taşıyıcı AO ve BO olabilir"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"Renk körlüğü bakımından sağlıklı bir annenin renk körü bir oğlu varsa anne nasıldır?","options":["Homozigot baskın","Taşıyıcı (heterozigot)","Çekinik hasta","Y kromozomu mutasyonlu"],"answer":1},
+  {"level":"TYT","topic":"Kalıtım","q":"Akraba evliliklerinde çekinik genetik hastalıkların görülme riski neden artar?","options":["Aynı zararlı alelleri taşıyan bireylerin karşılaşma olasılığı arttığı için","Mutasyon hızı 10 kat arttığı için","Baskın aleller silindiği için","Kromozom sayısı değiştiği için"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Biyotik faktörlerle abiyotik faktörler arasındaki etkileşime örnek hangisidir?","options":["Sıcaklığın bitki büyümesini etkilemesi","İki sincabın yuva yarışı","Kurtların geyik avlaması","Mantarların ağaç kökünde yaşaması"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Bir besin ağında ototroflar hangi trofik düzeyde yer alır?","options":["1. trofik düzey","2. trofik düzey","3. trofik düzey","4. trofik düzey"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Karbon döngüsünde atmosferdeki CO2 miktarını azaltan temel olay hangisidir?","options":["Fotosentez","Hücresel solunum","Yanma","Çürüme"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Kommensalizm ilişkisinde iki türün durumu nedir?","options":["Biri yarar görür, diğeri etkilenmez","İkisi de zarar görür","İkisi de yarar görür","Biri parazittir"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Ötrofikasyonun su ekosistemlerindeki tipik sonucu nedir?","options":["Aşırı alg patlaması ve oksijen azalması","Tuzluluğun sıfırlanması","Işığın tabana ulaşması","Balık türlerinin artması"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Hidrojen bağları hangi moleküllerin kararlılığında kritik rol oynar?","options":["Su ve DNA","Trigliserit ve gliserol","Fosfat ve sülfat","İyonik tuzlar"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Proteinlerin yapı taşları hangi bağlarla birbirine bağlanır?","options":["Glikozit bağı","Ester bağı","Peptit bağı","Fosfodiester bağı"],"answer":2},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Hücre iskeleti elemanlarından mikrotübüllerin görevi hangisidir?","options":["Hücre içi taşıma ve iğ ipliği oluşumu","Lipit depolama","Fotosentez","Sindirim"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Aktif taşımada pompaların yönü nasıldır?","options":["Az yoğundan çok yoğuna","Çok yoğundan az yoğuna","Yalnız dışarıdan içeri","Yalnız içeriden dışarı"],"answer":0},
+  {"level":"TYT","topic":"Hücre Biyolojisi","q":"Ekzositoz sırasında zar yüzey alanı nasıl değişir?","options":["Koful zarının eklenmesiyle artar","Sıfırlanır","Her zaman azalır","Değişmez"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Omurgasız hayvanlarda ortak olan özellik hangisidir?","options":["Sırt ipliği/kemik omurganın bulunmaması","Sıcakkanlılık","Akciğer solunumu","Dört odacıklı kalp"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Sınıflandırılması","q":"Süngerler ve sölenterler için hangisi doğrudur?","options":["Doku düzeyinde örgütlenmeleri sınırlı veya farklıdır","Kloroplast taşırlar","Kemik iskeletleri vardır","Omurgalıdırlar"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Karyokinez ile sitokinez arasındaki fark nedir?","options":["Çekirdek bölünmesi / sitoplazma bölünmesi","DNA eşlenmesi / mutasyon","Mayoz / döllenme","Difüzyon / osmoz"],"answer":0},
+  {"level":"TYT","topic":"Hücre Bölünmeleri","q":"Diploit bir hücrenin mayoz bölünmesinde tetrat sayısı 8 ise kromozom sayısı kaçtır?","options":["16","8","32","4"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Çok alellilikte n alel varsa genotip çeşidi sayısı formülü nedir?","options":["n(n+1)/2","2n","n^2","n-1"],"answer":0},
+  {"level":"TYT","topic":"Kalıtım","q":"Hemofili hastası bir erkeğin annesi için hangisi kesinlikle doğrudur?","options":["En azından taşıyıcıdır","Sağlıklı homozigottur","Hemofili hastası olmak zorunda değildir ama taşıyıcıdır","Y kromozomu taşır"],"answer":2},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Biyom kavramı en iyi nasıl tanımlanır?","options":["Benzer iklim ve bitki örtüsüne sahip geniş ekosistem bölgesi","Tek bir türün yaşadığı alan","Sadece toprak mikroorganizmaları","Laboratuvar kültürü"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"Sera etkisinin artmasına en fazla katkı sağlayan gazlardan biri hangisidir?","options":["Karbondioksit (CO2)","Azot gazı (N2)","Helyum","Neon"],"answer":0},
+  {"level":"TYT","topic":"Ekosistem Ekolojisi","q":"İnvaziv (istilacı) türlerin yerel ekosisteme etkisi genellikle nedir?","options":["Yerel türleri baskılayıp biyoçeşitliliği azaltmak","Toprağı zenginleştirmek","İklimi soğutmak","Ayrıştırıcıları çoğaltmak"],"answer":0},
+  {"level":"TYT","topic":"Canlıların Temel Bileşenleri","q":"Mineral eksikliklerinin vitaminlerden farkı nedir?","options":["Vücutta sentezlenemezler ve yerlerini başka mineral tutamaz","Enerji verirler","Protein yapılıdırlar","Suda çözünmezler"],"answer":0}
 ]
