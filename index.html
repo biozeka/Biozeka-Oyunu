@@ -19,19 +19,18 @@
 
     .coach-wrap{display:flex;align-items:center;gap:12px;background:#092238;border:1px solid #2b536b;border-radius:15px;padding:10px 12px;margin:10px 0}
     .coach-stage{width:68px;height:68px;border-radius:16px;background:linear-gradient(180deg,#184e66,#0c293e);display:grid;place-items:center;overflow:hidden;flex:0 0 auto;position:relative}
-    .coach-svg,.coach-img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+    .coach-img{width:68px;height:68px;object-fit:cover;border-radius:14px;display:block}
+    .coach-fallback{width:68px;height:68px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#35d6d0}
     .coach-speech{font-size:12px;color:#d8eef8;line-height:1.4}
     .coach-speech b{color:#ffd166;display:block;margin-bottom:2px}
 
     @keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-    @keyframes headNod{0%,100%{transform:rotate(0deg)}35%{transform:rotate(-5deg)}70%{transform:rotate(4deg)}}
     @keyframes cheerJump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-7px) scale(1.04)}75%{transform:translateY(-2px) scale(1.01)}}
     @keyframes shakeWrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
 
     .anim-idle .coach-body{animation:idleBob 2.4s ease-in-out infinite}
-    .anim-idle .coach-head{transform-origin:34px 28px;animation:headNod 4s ease-in-out infinite}
     .anim-cheer .coach-body{animation:cheerJump .55s ease-in-out 2}
-    .anim-wrong .coach-head{transform-origin:34px 28px;animation:shakeWrong .45s ease-in-out 2}
+    .anim-wrong .coach-body{animation:shakeWrong .45s ease-in-out 2}
 
     .card{background:#102d45;border:1px solid #2b536b;border-radius:18px;padding:16px;margin:12px 0}
     .muted{color:#a8c1d0;font-size:12px;line-height:1.5}
@@ -72,30 +71,11 @@
 <main class="app">
   <div class="top">
     <div><span class="logo">🧬</span> BioZeka <span style="color:#35d6d0">DÜELLO</span></div>
-    <small id="bankBadge" class="badge">SORU: YÜKLENİYOR</small>
+    <small id="bankBadge" class="badge">HAZIR</small>
   </div>
 
   <div class="coach-wrap anim-idle" id="coachWrap">
-    <div class="coach-stage" id="coachStage">
-      <svg class="coach-svg" viewBox="0 0 68 68" aria-label="BioZeka Hoca">
-        <g class="coach-body">
-          <path d="M14 68 L20 45 L48 45 L54 68 Z" fill="#f3f8fb"/>
-          <path d="M29 45 L34 65 L39 45 Z" fill="#181d24"/>
-          <path d="M20 45 L29 47 L31 66 L17 68 Z" fill="#e2edf3"/>
-          <path d="M48 45 L39 47 L37 66 L51 68 Z" fill="#e2edf3"/>
-          <g class="coach-head">
-            <rect x="29" y="38" width="10" height="9" rx="4" fill="#d9a184"/>
-            <ellipse cx="34" cy="27" rx="13" ry="15" fill="#e3ad90"/>
-            <path d="M21 25 C21 12, 47 12, 47 25 C44 19, 39 17, 34 17 C29 17, 24 19, 21 25 Z" fill="#251d1a"/>
-            <path d="M25 23 L31 24 M37 24 L43 23" stroke="#251d1a" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="29" cy="27" r="1.8" fill="#1a1615"/>
-            <circle cx="39" cy="27" r="1.8" fill="#1a1615"/>
-            <path d="M22 28 C22 40, 27 45, 34 45 C41 45, 46 40, 46 28 C43 34, 39 36, 34 36 C29 36, 25 34, 22 28 Z" fill="#2b211d"/>
-            <path id="coachMouth" d="M30 35 Q34 38 38 35" stroke="#6d3b32" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          </g>
-        </g>
-      </svg>
-    </div>
+    <div class="coach-stage" id="coachStage"></div>
     <div class="coach-speech">
       <b>BioZeka Hoca</b>
       <span id="coachText">Modu seç, düelloyu başlat. Hazırsan sahne senin!</span>
@@ -124,7 +104,7 @@
       </div>
 
       <div id="onlinePanel" class="hidden" style="margin-top:10px">
-        <div class="muted">Aynı cihaz/sekmeler BroadcastChannel ile eşleşir; farklı cihazlar için Firebase bağlanır.</div>
+        <div class="muted">Aynı cihaz/sekmeler BroadcastChannel ile eşleşir.</div>
         <div class="roombox">
           <input id="roomInput" maxlength="6" placeholder="ODA KODU (Örn: BIO42)">
           <button class="secondary" style="width:auto;margin:0;padding:0 14px" onclick="createRoom()">Oda Kur</button>
@@ -133,8 +113,8 @@
 
       <h2>2. Yarışma türü</h2>
       <div class="modes">
-        <button class="mode selected" id="tyt" onclick="setMode('TYT')">📘 <b>TYT Düellosu</b><small id="tytCount">Yükleniyor...</small></button>
-        <button class="mode" id="ayt" onclick="setMode('AYT')">🧪 <b>AYT Düellosu</b><small id="aytCount">Yükleniyor...</small></button>
+        <button class="mode selected" id="tyt" onclick="setMode('TYT')">📘 <b>TYT Düellosu</b><small id="tytCount">Hazırlanıyor...</small></button>
+        <button class="mode" id="ayt" onclick="setMode('AYT')">🧪 <b>AYT Düellosu</b><small id="aytCount">Hazırlanıyor...</small></button>
       </div>
 
       <button class="primary" id="startBtn" onclick="startMatch()">⚔️ DÜELLOYU BAŞLAT</button>
@@ -188,39 +168,220 @@
       <button class="primary" onclick="show('home')">ANA MENÜ</button>
     </div>
   </section>
-  <footer>BioZeka • Hareketli Hoca + Çoklu Mod</footer>
+  <footer>BioZeka • Çoklu Mod</footer>
 </main>
 
 <script>
 const QUESTIONS_URL = './questions.json';
 const AVATAR_IMG_URL = './avatar.png';
 
-let bank = { TYT: [], AYT: [] };
+const FALLBACK_BANK = {
+  TYT: [
+    ["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji aktarım molekülüdür."],
+    ["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."],
+    ["Protein sentezinin gerçekleştiği organel hangisidir?",["Golgi","Lizozom","Ribozom","Sentrozom"],2,"Ribozomlar protein sentezler."],
+    ["Hücre zarından suyun geçişine ne ad verilir?",["Difüzyon","Aktif taşıma","Osmoz","Endositoz"],2,"Osmoz suyun yarı geçirgen zardan geçişidir."],
+    ["Kalıtsal bilgiyi taşıyan molekül hangisidir?",["RNA","DNA","ATP","Glikojen"],1,"DNA kalıtsal bilgiyi taşır."],
+    ["Prokaryot hücrelerde hangisi bulunmaz?",["Ribozom","Hücre zarı","Zarlı çekirdek","Sitoplazma"],2,"Prokaryotlarda zarla çevrili çekirdek yoktur."]
+  ],
+  AYT: [
+    ["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde gerçekleşir."],
+    ["DNA replikasyonunda yeni zinciri sentezleyen enzim hangisidir?",["DNA polimeraz","Ligaz","Helikaz","RNA polimeraz"],0,"DNA polimeraz yeni DNA zincirini oluşturur."],
+    ["Homolog kromozomlar mayozun hangi evresinde ayrılır?",["Profaz I","Metafaz I","Anafaz I","Telofaz II"],2,"Homolog kromozomlar Anafaz I'de ayrılır."],
+    ["Fotosentezde açığa çıkan oksijen hangi maddeden oluşur?",["CO₂","Glikoz","Su","RuBP"],2,"Oksijen suyun fotoliziyle oluşur."],
+    ["mRNA üzerindeki üçlü nükleotit dizisine ne denir?",["Antikodon","Kodon","Alel","Genom"],1,"mRNA üzerindeki üçlü baz dizisi kodondur."],
+    ["Depolarizasyon sırasında nörona hangi iyon girer?",["K⁺","Na⁺","Cl⁻","Mg²⁺"],1,"Sodyum iyonları hücre içine girer."]
+  ]
+};
+
+let bank = { TYT: [...FALLBACK_BANK.TYT], AYT: [...FALLBACK_BANK.AYT] };
 let playType = 'bot', mode = 'TYT', qs = [], i = 0, p1 = 0, p2 = 0, p1Correct = 0;
 let localTurn = 1, localPendingP1 = null, done = false, ct, secs = 20;
 let roomCode = '', isHost = false, channel = null;
 let stats = JSON.parse(localStorage.getItem('biozeka_stats') || '{"wins":0,"points":0}');
 
 function initAvatar(){
-  if(!AVATAR_IMG_URL) return;
   const stage = document.getElementById('coachStage');
-  stage.innerHTML = `<img class="coach-img coach-body" src="${AVATAR_IMG_URL}" alt="BioZeka Hoca">`;
+  const img = document.createElement('img');
+  img.className = 'coach-img coach-body';
+  img.alt = 'BioZeka Hoca';
+  img.src = AVATAR_IMG_URL + '?v=' + Date.now();
+  img.onerror = () => {
+    stage.innerHTML = '<div class="coach-fallback coach-body">🧬</div>';
+  };
+  stage.innerHTML = '';
+  stage.appendChild(img);
 }
+
 function setCoach(state, text){
   const wrap = document.getElementById('coachWrap');
   wrap.classList.remove('anim-idle','anim-cheer','anim-wrong');
   wrap.classList.add(state === 'cheer' ? 'anim-cheer' : state === 'wrong' ? 'anim-wrong' : 'anim-idle');
-  const mouth = document.getElementById('coachMouth');
-  if(mouth){
-    mouth.setAttribute('d', state === 'cheer' ? 'M29 34 Q34 41 39 34' : state === 'wrong' ? 'M30 37 Q34 34 38 37' : 'M30 35 Q34 38 38 35');
-  }
   document.getElementById('coachText').textContent = text;
 }
 
 async function loadQuestions(){
+  syncMeta();
   try {
-    const res = await fetch(QUESTIONS_URL, { cache: 'no-store' });
+    const res = await fetch(QUESTIONS_URL + '?v=' + Date.now(), { cache: 'no-store' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    bank = { TYT: data.TYT || [], AYT: data.AYT || [] };
-    document.getElementById('bankBadge').textContent = 'SOR
+    const tyt = Array.isArray(data.TYT) && data.TYT.length ? data.TYT : FALLBACK_BANK.TYT;
+    const ayt = Array.isArray(data.AYT) && data.AYT.length ? data.AYT : FALLBACK_BANK.AYT;
+    bank = { TYT: tyt, AYT: ayt };
+    document.getElementById('bankBadge').textContent = 'SORU: JSON';
+  } catch(e) {
+    document.getElementById('bankBadge').textContent = 'SORU: YEDEK';
+  }
+  syncMeta();
+}
+
+function syncMeta(){
+  const lv = Math.min(5, 1 + Math.floor(stats.points / 700));
+  document.getElementById('wins').textContent = stats.wins;
+  document.getElementById('points').textContent = stats.points;
+  document.getElementById('rank').textContent = lv;
+  document.getElementById('tytCount').textContent = bank.TYT.length + ' soru • Temel biyoloji';
+  document.getElementById('aytCount').textContent = bank.AYT.length + ' soru • İleri biyoloji';
+}
+
+function show(id){['home','lobby','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function setPlayType(t){
+  playType = t;
+  ['bot','local','online'].forEach(k=>document.getElementById('pt-'+k).classList.toggle('selected',k===t));
+  document.getElementById('onlinePanel').classList.toggle('hidden',t!=='online');
+  document.getElementById('startBtn').textContent = t==='online' ? '🌐 ODAYA KATIL / BAŞLAT' : '⚔️ DÜELLOYU BAŞLAT';
+  setCoach('idle', t==='local' ? 'Yanındaki arkadaşınla sırayla kapışmaya hazır!' : t==='online' ? 'Oda kodunu paylaş, gerçek zamanlı bağlan.' : 'Bot rakibe karşı hızını test et.');
+}
+function setMode(m){ mode = m; document.getElementById('tyt').classList.toggle('selected',m==='TYT'); document.getElementById('ayt').classList.toggle('selected',m==='AYT'); }
+function pickDeck(){ return [...(bank[mode]||[])].sort(()=>Math.random()-.5); }
+function createRoom(){ const code = Math.random().toString(36).substring(2,7).toUpperCase(); document.getElementById('roomInput').value = code; joinOnlineRoom(code, true); }
+
+function startMatch(){
+  if(playType === 'online'){
+    const code = (document.getElementById('roomInput').value || '').trim().toUpperCase();
+    if(code.length < 3){ alert('En az 3 karakterli oda kodu girin.'); return; }
+    joinOnlineRoom(code, false); return;
+  }
+  qs = pickDeck(); resetBattleState();
+  document.getElementById('p1Label').textContent = playType==='local' ? ' Oyuncu 1' : ' Sen';
+  document.getElementById('p2Label').textContent = playType==='local' ? ' Oyuncu 2' : ' Bot Rakip';
+  show('battle'); setCoach('cheer', 'Düello başladı! Süre bitmeden şıkkı seç.'); render();
+}
+
+function joinOnlineRoom(code, forceHost){
+  roomCode = code; isHost = forceHost;
+  document.getElementById('roomCodeView').textContent = code;
+  document.getElementById('lobbyStatus').textContent = 'Odaya bağlanıldı. Rakip bekleniyor...';
+  document.getElementById('hostStartBtn').classList.add('hidden');
+  show('lobby');
+  if(channel) channel.close();
+  channel = new BroadcastChannel('biozeka_room_' + code);
+  channel.onmessage = (ev) => {
+    const msg = ev.data || {};
+    if(msg.type === 'hello'){
+      document.getElementById('lobbyStatus').textContent = 'Rakip odaya katıldı!';
+      if(isHost) document.getElementById('hostStartBtn').classList.remove('hidden');
+      channel.postMessage({type:'welcome'});
+    } else if(msg.type === 'welcome'){
+      document.getElementById('lobbyStatus').textContent = 'Kurucuyla bağlanıldı. Başlaması bekleniyor...';
+    } else if(msg.type === 'start'){
+      qs = msg.qs; mode = msg.mode; resetBattleState();
+      document.getElementById('p1Label').textContent = ' Sen';
+      document.getElementById('p2Label').textContent = ' Online Rakip';
+      show('battle'); setCoach('cheer', 'Online rakip bağlandı, başarılar!'); render();
+    } else if(msg.type === 'score'){
+      p2 = msg.score; document.getElementById('ops').textContent = p2 + ' puan';
+    }
+  };
+  channel.postMessage({type:'hello'});
+}
+
+function hostStartOnline(){
+  const deck = pickDeck(); channel.postMessage({type:'start', qs:deck, mode});
+  qs = deck; resetBattleState();
+  document.getElementById('p1Label').textContent = ' Sen';
+  document.getElementById('p2Label').textContent = ' Online Rakip';
+  show('battle'); setCoach('cheer', 'Oda başlatıldı!'); render();
+}
+function leaveLobby(){ if(channel){ channel.close(); channel = null; } show('home'); }
+function resetBattleState(){ i = 0; p1 = 0; p2 = 0; p1Correct = 0; localTurn = 1; localPendingP1 = null; }
+
+function render(){
+  done = false; secs = 20;
+  const q = qs[i];
+  document.getElementById('round').textContent = mode + ' • ' + (i+1) + '/' + qs.length;
+  document.getElementById('meta').textContent = 'BİYOLOJİ • ' + mode;
+  document.getElementById('qt').textContent = q[0];
+  document.getElementById('qp').style.width = (i/qs.length*100) + '%';
+  document.getElementById('fb').classList.add('hidden');
+  document.getElementById('next').classList.add('hidden');
+  document.getElementById('mys').textContent = p1 + ' puan';
+  document.getElementById('ops').textContent = p2 + ' puan';
+  document.getElementById('turnBadge').textContent = playType==='local' ? ('Sıra: Oyuncu ' + localTurn) : (playType==='online' ? ('Oda: ' + roomCode) : 'Solo');
+  const a = document.getElementById('answers'); a.innerHTML = '';
+  q[1].forEach((v,j)=>{
+    const b = document.createElement('button'); b.className = 'answer'; b.textContent = 'ABCD'[j] + ') ' + v;
+    b.onclick = () => answer(j); a.appendChild(b);
+  });
+  clearInterval(ct);
+  document.getElementById('clock').textContent = '⏱ ' + secs + ' sn';
+  ct = setInterval(()=>{ secs--; document.getElementById('clock').textContent = '⏱ ' + secs + ' sn'; if(secs <= 0) answer(-1); }, 1000);
+}
+
+function answer(choice){
+  if(done) return;
+  const q = qs[i]; const gain = choice === q[2] ? (100 + secs * 2) : 0;
+  if(playType === 'local' && localTurn === 1){
+    localPendingP1 = { choice, gain }; localTurn = 2;
+    document.getElementById('turnBadge').textContent = 'Sıra: Oyuncu 2 (Gizli)';
+    document.getElementById('fb').textContent = 'Oyuncu 1 seçimini yaptı. Cihazı Oyuncu 2\'ye ver.';
+    document.getElementById('fb').classList.remove('hidden');
+    setCoach('idle', 'Şimdi sıra Oyuncu 2’de!');
+    return;
+  }
+  done = true; clearInterval(ct);
+  [...document.querySelectorAll('.answer')].forEach((b,j)=>{
+    b.disabled = true;
+    if(j===q[2]) b.classList.add('correct'); else if(j===choice) b.classList.add('wrong');
+  });
+  if(playType === 'local'){
+    p1 += localPendingP1.gain; p2 += gain;
+    if(localPendingP1.gain > 0) p1Correct++;
+    localTurn = 1; localPendingP1 = null;
+    setCoach(gain>0 ? 'cheer' : 'wrong', 'Tur tamamlandı!');
+    document.getElementById('fb').textContent = 'Doğru cevap: ' + q[1][q[2]] + '. ' + q[3];
+  } else {
+    p1 += gain; if(gain > 0) p1Correct++;
+    if(playType === 'bot' && Math.random() < .72) p2 += Math.random() < .4 ? 100 : 80;
+    else if(channel) channel.postMessage({type:'score', score:p1});
+    setCoach(gain>0 ? 'cheer' : 'wrong', gain>0 ? 'Harika, tam isabet!' : 'Bir sonraki soruda toparlarız.');
+    document.getElementById('fb').textContent = (gain>0 ? ('Doğru! +'+gain+' puan. ') : ('Doğru cevap: '+q[1][q[2]]+'. ')) + q[3];
+  }
+  document.getElementById('mys').textContent = p1 + ' puan';
+  document.getElementById('ops').textContent = p2 + ' puan';
+  document.getElementById('fb').classList.remove('hidden');
+  document.getElementById('next').classList.remove('hidden');
+  document.getElementById('next').textContent = i === qs.length - 1 ? 'Sonuçları gör' : 'Sonraki soru →';
+}
+
+function next(){ if(i < qs.length - 1){ i++; setCoach('idle', 'Yeni soru geldi!'); render(); } else finish(); }
+
+function finish(){
+  const won = p1 >= p2;
+  if(playType !== 'local'){ if(won) stats.wins++; stats.points += p1; localStorage.setItem('biozeka_stats', JSON.stringify(stats)); syncMeta(); }
+  const lv = Math.min(5, 1 + Math.floor(stats.points / 700));
+  const names = ['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];
+  setCoach(won ? 'cheer' : 'idle', won ? 'Kampüste şampiyonluk senin!' : 'Güzel denemeydi, tekrar dene.');
+  document.getElementById('ri').textContent = won ? '🏆' : '🎓';
+  document.getElementById('rt').textContent = won ? 'Düelloyu kazandın!' : 'Düello bitti';
+  document.getElementById('fm').textContent = p1; document.getElementById('fo').textContent = p2; document.getElementById('fc').textContent = p1Correct + '/' + qs.length;
+  document.getElementById('leagueName').textContent = names[lv];
+  show('result');
+}
+
+initAvatar();
+loadQuestions();
+</script>
+</body>
+</html>
