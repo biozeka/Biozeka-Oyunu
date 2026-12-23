@@ -12,37 +12,33 @@
 <section id="battle" class="hidden"><div class="row"><b id="round">TYT • 1/6</b><span class="timer" id="clock">⏱ 20 sn</span></div><div class="card"><div class="versus"><div><span class="avatar">🧑‍🎓</span><b> Sen</b><div class="muted" id="mys">0 puan</div></div><b style="color:#ffd166">VS</b><div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b> Rakip</b><div class="muted" id="ops">0 puan</div></div></div><div class="progress"><i id="qp"></i></div><div class="muted" id="meta">BİYOLOJİ • TYT</div><div class="q" id="qt"></div><div id="answers"></div><div id="fb" class="feedback hidden"></div><button class="primary hidden" id="next" onclick="next()">Sonraki soru →</button></div></section>
 <section id="result" class="hidden"><div class="card" style="text-align:center;padding:25px"><div style="font-size:52px" id="ri">🏆</div><h1 id="rt">Düelloyu kazandın!</h1><p class="muted" id="rd"></p><div class="stats"><div class="stat"><b id="fm">0</b><span>SENİN PUANIN</span></div><div class="stat"><b id="fo">0</b><span>RAKİP PUANI</span></div><div class="stat"><b id="fc">0</b><span>DOĞRU</span></div></div><h2 id="leagueName">Aday Öğrenci</h2><button class="primary" onclick="show('home')">YENİ DÜELLO</button></div></section><footer>BioZeka • Öğren, yarış, yüksel.</footer></main>
 <script>
-const bank={
-  TYT:[
-    ["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji birimidir."],
-    ["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."]
-  ],
-  AYT:[
-    ["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde olur."]
-  ]
-};
-let mode='TYT',qs=[],i=0,my=0,op=0,correct=0,done=false,mt,ct,wins=0,points=0,secs=20,extLoaded=false;
-async function loadExternalBank(){
-  if(extLoaded)return;
-  try{
-    const r=await fetch('./questions.json?v='+Date.now());
-    if(!r.ok)return;
-    const list=await r.json();
-    if(Array.isArray(list)&&list.length){
-      bank.TYT=list.map(x=>[x.q,x.options,x.answer,(x.topic||'')+' — Doğru şık: '+x.options[x.answer]]);
-      extLoaded=true;
-    }
-  }catch(e){}
-}
-loadExternalBank();
-function shuffle(a){const c=[...a];for(let k=c.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[c[k],c[j]]=[c[j],c[k]];}return c;}
-function show(id){['home','matching','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
-function sel(){document.getElementById('tyt').classList.toggle('selected',mode==='TYT');document.getElementById('ayt').classList.toggle('selected',mode==='AYT');}
-async function match(){await loadExternalBank();show('matching');let n=0;mt=setInterval(()=>{n++;document.getElementById('mp').style.width=(n/3*100)+'%';if(n>=3){clearInterval(mt);start();}},400);}
-function start(){const pool=mode==='TYT'?bank.TYT:bank.AYT;qs=shuffle(pool).slice(0,Math.min(10,pool.length));i=0;my=0;op=0;correct=0;show('battle');render();}
-function render(){done=false;secs=20;let q=qs[i];document.getElementById('round').textContent=mode+' • '+(i+1)+'/'+qs.length;document.getElementById('qt').textContent=q[0];const box=document.getElementById('answers');box.innerHTML='';q[1].forEach((v,j)=>{let b=document.createElement('button');b.className='answer';b.textContent='ABCD'[j]+') '+v;b.onclick=()=>answer(j);box.appendChild(b);});document.getElementById('fb').classList.add('hidden');clearInterval(ct);ct=setInterval(()=>{secs--;document.getElementById('clock').textContent=secs+' sn';if(secs<=0)answer(-1);},1000);}
-function answer(choice){if(done)return;done=true;clearInterval(ct);let q=qs[i];[...document.querySelectorAll('.answer')].forEach((b,j)=>{if(j===q[2])b.classList.add('correct');else if(j===choice)b.classList.add('wrong');b.disabled=true;});const fb=document.getElementById('fb');fb.classList.remove('hidden');if(choice===q[2]){my+=100;correct++;fb.textContent='Doğru! '+q[3];}else{fb.textContent=(choice===-1?'Süre doldu. ':'Yanlış. ')+q[3];}op+=Math.random()<.6?100:0;document.getElementById('mys').textContent=my+' puan';document.getElementById('ops').textContent=op+' puan';setTimeout(next,1400);}
-function next(){if(i<qs.length-1){i++;render();}else finish();}
-function finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Biyoloji Çırağı','Laboratuvar Ustası','Hücre Fatihi','Genetik Şampiyonu'];document.getElementById('resTitle').textContent=won?'KAZANDIN!':'MAĞLUP';document.getElementById('resSub').textContent='Skorun: '+my+' • Rakip: '+op+' • Doğru: '+correct+'/'+qs.length;document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('league').innerHTML='<span>🏅</span><div><b>Seviye '+lv+' — '+names[lv-1]+'</b><div class="muted">Toplam puan: '+points+'</div></div>';show('result');}
- finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];document.getElementById('ri').textContent=won?'🏆':'🎓';document.getElementById('rt').textContent=won?'Düelloyu kazandın!':'Bu kez rakibin kazandı';document.getElementById('rd').textContent=won?'Kampüste adını duyurdun!':'Pes etme, tekrar yarış ve ligde yüksel.';document.getElementById('fm').textContent=my;document.getElementById('fo').textContent=op;document.getElementById('fc').textContent=correct+'/'+qs.length;document.getElementById('leagueName').textContent=names[lv];document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('rank').textContent=lv;show('result')}
+const bank={TYT:[
+["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji aktarım molekülüdür."],
+["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."],
+["Protein sentezinin gerçekleştiği organel hangisidir?",["Golgi","Lizozom","Ribozom","Sentrozom"],2,"Ribozomlar protein sentezler."],
+["Hücre zarından suyun geçişine ne ad verilir?",["Difüzyon","Aktif taşıma","Osmoz","Endositoz"],2,"Osmoz suyun yarı geçirgen zardan geçişidir."],
+["Kalıtsal bilgiyi taşıyan molekül hangisidir?",["RNA","DNA","ATP","Glikojen"],1,"DNA kalıtsal bilgiyi taşır."],
+["Prokaryot hücrelerde hangisi bulunmaz?",["Ribozom","Hücre zarı","Zarlı çekirdek","Sitoplazma"],2,"Prokaryotlarda zarla çevrili çekirdek yoktur."]],
+AYT:[
+["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde gerçekleşir."],
+["DNA replikasyonunda yeni zinciri sentezleyen enzim hangisidir?",["DNA polimeraz","Ligaz","Helikaz","RNA polimeraz"],0,"DNA polimeraz yeni DNA zincirini oluşturur."],
+["Homolog kromozomlar mayozun hangi evresinde ayrılır?",["Profaz I","Metafaz I","Anafaz I","Telofaz II"],2,"Homolog kromozomlar Anafaz I'de ayrılır."],
+["Fotosentezde açığa çıkan oksijen hangi maddeden oluşur?",["CO₂","Glikoz","Su","RuBP"],2,"Oksijen suyun fotoliziyle oluşur."],
+["mRNA üzerindeki üçlü nükleotit dizisine ne denir?",["Antikodon","Kodon","Alel","Genom"],1,"mRNA üzerindeki üçlü baz dizisi kodondur."],
+["Depolarizasyon sırasında nörona hangi iyon girer?",["K⁺","Na⁺","Cl⁻","Mg²⁺"],1,"Sodyum iyonları hücre içine girer."],
+["Bitkilerde hücre uzamasını destekleyen hormon hangisidir?",["Etilen","Absisik asit","Oksin","Sitokinin"],2,"Oksin hücre uzamasını destekler."],
+["Kan glikozunu düşüren hormon hangisidir?",["Glukagon","Adrenalin","İnsülin","Kortizol"],2,"İnsülin kan glikozunu düşürür."],
+["Enerjinin ekosisteme temel girişi genellikle hangi kaynaktır?",["Toprak","Güneş","Su","Mineral"],1,"Enerji akışının kaynağı çoğunlukla Güneş'tir."],
+["Crossing-over hangi evrede gerçekleşir?",["Profaz I","Metafaz II","Anafaz II","Telofaz I"],0,"Parça değişimi Profaz I'de gerçekleşir."],
+["Elektron taşıma sistemi mitokondrinin neresindedir?",["Dış zar","İç zar","Matriks","Sitoplazma"],1,"ETS mitokondrinin iç zarında bulunur."],
+["Antikor üreten plazma hücreleri hangi hücrelerden oluşur?",["T lenfosit","B lenfosit","Alyuvar","Trombosit"],1,"B lenfositler plazma hücrelerine farklılaşır."]]};
+let mode='TYT',qs=[],i=0,my=0,op=0,correct=0,done=false,mt,ct,wins=0,points=0,secs=20;
+function show(id){['home','matching','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+function sel(){document.getElementById('tyt').classList.toggle('selected',mode==='TYT');document.getElementById('ayt').classList.toggle('selected',mode==='AYT')}
+function match(){show('matching');let n=0;mt=setInterval(()=>{n++;document.getElementById('mp').style.width=(n/3*100)+'%';document.getElementById('mc').textContent='00:0'+(3-n);if(n===3){clearInterval(mt);start()}},1000)}
+function start(){qs=[...bank[mode]].sort(()=>Math.random()-.5);i=0;my=0;op=0;correct=0;show('battle');render()}
+function render(){done=false;secs=20;let q=qs[i];document.getElementById('round').textContent=mode+' • '+(i+1)+'/'+qs.length;document.getElementById('meta').textContent='BİYOLOJİ • '+mode+' DÜELLOSU';document.getElementById('qt').textContent=q[0];document.getElementById('qp').style.width=(i/qs.length*100)+'%';document.getElementById('fb').classList.add('hidden');document.getElementById('next').classList.add('hidden');let a=document.getElementById('answers');a.innerHTML='';q[1].forEach((v,j)=>{let b=document.createElement('button');b.className='answer';b.textContent='ABCD'[j]+') '+v;b.onclick=()=>answer(j);a.appendChild(b)});document.getElementById('clock').textContent='⏱ '+secs+' sn';clearInterval(ct);ct=setInterval(()=>{secs--;document.getElementById('clock').textContent='⏱ '+secs+' sn';if(secs<=0)answer(-1)},1000)}
+function answer(choice){if(done)return;done=true;clearInterval(ct);let q=qs[i];[...document.querySelectorAll('.answer')].forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');else if(j===choice)b.classList.add('wrong')});if(choice===q[2]){let gain=100+secs*2;my+=gain;correct++;document.getElementById('fb').textContent='Doğru! +'+gain+' puan. '+q[3]}else document.getElementById('fb').textContent='Doğru cevap: '+q[1][q[2]]+'. '+q[3];if(Math.random()<.72)op+=Math.random()<.4?100:80;document.getElementById('mys').textContent=my+' puan';document.getElementById('ops').textContent=op+' puan';document.getElementById('fb').classList.remove('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=i===qs.length-1?'Sonuçları gör':'Sonraki soru →'}
+function next(){if(i<qs.length-1){i++;render()}else finish()}
+function finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];document.getElementById('ri').textContent=won?'🏆':'🎓';document.getElementById('rt').textContent=won?'Düelloyu kazandın!':'Bu kez rakibin kazandı';document.getElementById('rd').textContent=won?'Kampüste adını duyurdun!':'Pes etme, tekrar yarış ve ligde yüksel.';document.getElementById('fm').textContent=my;document.getElementById('fo').textContent=op;document.getElementById('fc').textContent=correct+'/'+qs.length;document.getElementById('leagueName').textContent=names[lv];document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('rank').textContent=lv;show('result')}
 </script></body></html>
