@@ -11,14 +11,14 @@
     .app{max-width:520px;margin:auto;padding:16px}
     .top{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:20px}
     .logo{background:#35d6d0;color:#062737;border-radius:13px;padding:9px}
-    .hero{height:155px;margin:14px 0;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(#74b6c0 0 55%,#4d9572 56%)}
+    .hero{height:150px;margin:14px 0;border-radius:20px;position:relative;overflow:hidden;background:linear-gradient(#74b6c0 0 55%,#4d9572 56%)}
     .sun{position:absolute;right:32px;top:18px;width:34px;height:34px;background:#ffe6a0;border-radius:50%}
     .building{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:180px;height:96px;background:#eee0c1;clip-path:polygon(0 28%,50% 0,100% 28%,100% 100%,0 100%)}
     .windows{position:absolute;bottom:30px;left:calc(50% - 70px);width:140px;height:38px;background:repeating-linear-gradient(90deg,#28566a 0 16px,#e6d7b8 16px 28px)}
     .caption{position:absolute;bottom:8px;left:12px;font-weight:900;text-shadow:0 2px 4px #123}
 
     .coach-wrap{display:flex;align-items:center;gap:12px;background:#092238;border:1px solid #2b536b;border-radius:15px;padding:10px 12px;margin:10px 0}
-    .coach-stage{width:68px;height:68px;border-radius:16px;background:linear-gradient(180deg,#184e66,#0c293e);display:grid;place-items:center;overflow:hidden;flex:0 0 auto;position:relative}
+    .coach-stage{width:68px;height:68px;border-radius:16px;background:linear-gradient(180deg,#184e66,#0c293e);display:grid;place-items:center;overflow:hidden;flex:0 0 auto}
     .coach-img{width:68px;height:68px;object-fit:cover;border-radius:14px;display:block}
     .coach-fallback{width:68px;height:68px;display:grid;place-items:center;font-weight:900;font-size:18px;color:#35d6d0}
     .coach-speech{font-size:12px;color:#d8eef8;line-height:1.4}
@@ -27,7 +27,6 @@
     @keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
     @keyframes cheerJump{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-7px) scale(1.04)}75%{transform:translateY(-2px) scale(1.01)}}
     @keyframes shakeWrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
-
     .anim-idle .coach-body{animation:idleBob 2.4s ease-in-out infinite}
     .anim-cheer .coach-body{animation:cheerJump .55s ease-in-out 2}
     .anim-wrong .coach-body{animation:shakeWrong .45s ease-in-out 2}
@@ -41,7 +40,7 @@
     .stat b{display:block;color:#ffd166;font-size:19px}
     .stat span{font-size:10px;color:#a8c1d0}
     .modes,.playtypes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .playtypes{grid-template-columns:repeat(3,1fr)}
+    .playtypes{grid-template-columns:1fr 1fr}
     .mode,.pt,.answer,.secondary{background:#092238;color:#effaff;border:1px solid #315b71;border-radius:13px;padding:11px;text-align:left;cursor:pointer}
     .pt{text-align:center;font-size:12px;font-weight:700}
     .mode.selected,.pt.selected{border:2px solid #35d6d0;background:#124155}
@@ -78,7 +77,7 @@
     <div class="coach-stage" id="coachStage"></div>
     <div class="coach-speech">
       <b>BioZeka Hoca</b>
-      <span id="coachText">Modu seç, düelloyu başlat. Hazırsan sahne senin!</span>
+      <span id="coachText">Kendi telefonundan bağlan, aynı soruları çöz, puanı kap!</span>
     </div>
   </div>
 
@@ -96,15 +95,17 @@
         <div class="stat"><b id="rank">1</b><span>LİG</span></div>
       </div>
 
-      <h2>1. Oynama şekli</h2>
+      <h2>1. Rakip modu</h2>
       <div class="playtypes">
-        <button class="pt selected" id="pt-bot" onclick="setPlayType('bot')">🤖 Bot</button>
-        <button class="pt" id="pt-local" onclick="setPlayType('local')">👥 Yanımdaki</button>
-        <button class="pt" id="pt-online" onclick="setPlayType('online')">🌐 Online Oda</button>
+        <button class="pt selected" id="pt-online" onclick="setPlayType('online')">📱📱 Arkadaşla (2 Telefon)</button>
+        <button class="pt" id="pt-bot" onclick="setPlayType('bot')">🤖 Bot Düello</button>
       </div>
 
-      <div id="onlinePanel" class="hidden" style="margin-top:10px">
-        <div class="muted">Aynı cihaz/sekmeler BroadcastChannel ile eşleşir.</div>
+      <div id="onlinePanel" style="margin-top:10px">
+        <div class="muted" id="netHint">İki ayrı telefon için oda kodu kullanın.</div>
+        <div class="roombox">
+          <input id="nickInput" maxlength="14" placeholder="ADIN (Örn: Can)">
+        </div>
         <div class="roombox">
           <input id="roomInput" maxlength="6" placeholder="ODA KODU (Örn: BIO42)">
           <button class="secondary" style="width:auto;margin:0;padding:0 14px" onclick="createRoom()">Oda Kur</button>
@@ -117,7 +118,7 @@
         <button class="mode" id="ayt" onclick="setMode('AYT')">🧪 <b>AYT Düellosu</b><small id="aytCount">Hazırlanıyor...</small></button>
       </div>
 
-      <button class="primary" id="startBtn" onclick="startMatch()">⚔️ DÜELLOYU BAŞLAT</button>
+      <button class="primary" id="startBtn" onclick="startMatch()">🌐 ODAYA GİR / EŞLEŞ</button>
     </div>
   </section>
 
@@ -125,9 +126,14 @@
     <div class="card" style="text-align:center;padding:24px">
       <div style="font-size:40px">🔑</div>
       <h1>Oda: <span id="roomCodeView" style="color:#35d6d0">-----</span></h1>
-      <p class="muted" id="lobbyStatus">Rakip bekleniyor...</p>
-      <button class="primary hidden" id="hostStartBtn" onclick="hostStartOnline()">Rakip Hazır — Başlat</button>
-      <button class="secondary" onclick="leaveLobby()">Vazgeç</button>
+      <p class="muted" id="lobbyStatus">Arkadaşının kendi telefonundan bu kodu girmesini bekle...</p>
+      <div class="stats">
+        <div class="stat"><b id="lobHostName">Kurucu</b><span>OYUNCU 1</span></div>
+        <div class="stat"><b id="lobGuestName">Bekleniyor</b><span>OYUNCU 2</span></div>
+        <div class="stat"><b id="lobMode">TYT</b><span>MOD</span></div>
+      </div>
+      <button class="primary hidden" id="hostStartBtn" onclick="hostStartOnline()">İki Telefon Hazır — Başlat</button>
+      <button class="secondary" onclick="leaveLobby()">Odadan Çık</button>
     </div>
   </section>
 
@@ -138,15 +144,12 @@
     </div>
     <div class="card">
       <div class="versus">
-        <div><span class="avatar">🧑‍🎓</span><b id="p1Label"> Oyuncu 1</b><div class="muted" id="mys">0 puan</div></div>
+        <div><span class="avatar">🧑‍🎓</span><b id="p1Label"> Sen</b><div class="muted" id="mys">0 puan</div></div>
         <b style="color:#ffd166">VS</b>
-        <div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b id="p2Label"> Rakip</b><div class="muted" id="ops">0 puan</div></div>
+        <div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b id="p2Label"> Arkadaşın</b><div class="muted" id="ops">0 puan</div></div>
       </div>
       <div class="progress"><i id="qp"></i></div>
-      <div class="row">
-        <div class="muted" id="meta">BİYOLOJİ • TYT</div>
-        <span class="badge" id="turnBadge">Sıra: 1</span>
-      </div>
+      <div class="muted" id="meta">BİYOLOJİ • TYT</div>
       <div class="q" id="qt"></div>
       <div id="answers"></div>
       <div id="fb" class="feedback hidden"></div>
@@ -160,18 +163,22 @@
       <h1 id="rt">Düello bitti!</h1>
       <p class="muted" id="rd"></p>
       <div class="stats">
-        <div class="stat"><b id="fm">0</b><span>OYUNCU 1</span></div>
-        <div class="stat"><b id="fo">0</b><span>RAKİP</span></div>
-        <div class="stat"><b id="fc">0</b><span>DOĞRU (P1)</span></div>
+        <div class="stat"><b id="fm">0</b><span>SENİN PUANIN</span></div>
+        <div class="stat"><b id="fo">0</b><span>ARKADAŞIN</span></div>
+        <div class="stat"><b id="fc">0</b><span>DOĞRU</span></div>
       </div>
       <h2 id="leagueName">Aday Öğrenci</h2>
       <button class="primary" onclick="show('home')">ANA MENÜ</button>
     </div>
   </section>
-  <footer>BioZeka • Çoklu Mod</footer>
+  <footer>BioZeka • 2 Telefonlu Online Düello</footer>
 </main>
 
 <script>
+// İki farklı telefonun internette bağlanması için Firebase Realtime Database URL'ini gir:
+// Örnek: 'https://biozeka-duello-default-rtdb.europe-west1.firebasedatabase.app'
+const FIREBASE_DB_URL = '';
+
 const QUESTIONS_URL = './questions.json';
 const AVATAR_IMG_URL = './1798053121365.jpg';
 
@@ -195,9 +202,8 @@ const FALLBACK_BANK = {
 };
 
 let bank = { TYT: [...FALLBACK_BANK.TYT], AYT: [...FALLBACK_BANK.AYT] };
-let playType = 'bot', mode = 'TYT', qs = [], i = 0, p1 = 0, p2 = 0, p1Correct = 0;
-let localTurn = 1, localPendingP1 = null, done = false, ct, secs = 20;
-let roomCode = '', isHost = false, channel = null;
+let playType = 'online', mode = 'TYT', qs = [], i = 0, myScore = 0, peerScore = 0, myCorrect = 0;
+let done = false, ct, secs = 20, roomCode = '', role = 'host', pollTimer = null, battleStarted = false;
 let stats = JSON.parse(localStorage.getItem('biozeka_stats') || '{"wins":0,"points":0}');
 
 function initAvatar(){
@@ -206,9 +212,7 @@ function initAvatar(){
   img.className = 'coach-img coach-body';
   img.alt = 'BioZeka Hoca';
   img.src = AVATAR_IMG_URL + '?v=' + Date.now();
-  img.onerror = () => {
-    stage.innerHTML = '<div class="coach-fallback coach-body">🧬</div>';
-  };
+  img.onerror = () => { stage.innerHTML = '<div class="coach-fallback coach-body">🧬</div>'; };
   stage.innerHTML = '';
   stage.appendChild(img);
 }
@@ -226,9 +230,10 @@ async function loadQuestions(){
     const res = await fetch(QUESTIONS_URL + '?v=' + Date.now(), { cache: 'no-store' });
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const tyt = Array.isArray(data.TYT) && data.TYT.length ? data.TYT : FALLBACK_BANK.TYT;
-    const ayt = Array.isArray(data.AYT) && data.AYT.length ? data.AYT : FALLBACK_BANK.AYT;
-    bank = { TYT: tyt, AYT: ayt };
+    bank = {
+      TYT: Array.isArray(data.TYT) && data.TYT.length ? data.TYT : FALLBACK_BANK.TYT,
+      AYT: Array.isArray(data.AYT) && data.AYT.length ? data.AYT : FALLBACK_BANK.AYT
+    };
     document.getElementById('bankBadge').textContent = 'SORU: JSON';
   } catch(e) {
     document.getElementById('bankBadge').textContent = 'SORU: YEDEK';
@@ -243,82 +248,121 @@ function syncMeta(){
   document.getElementById('rank').textContent = lv;
   document.getElementById('tytCount').textContent = bank.TYT.length + ' soru • Temel biyoloji';
   document.getElementById('aytCount').textContent = bank.AYT.length + ' soru • İleri biyoloji';
+  document.getElementById('netHint').textContent = FIREBASE_DB_URL
+    ? 'Firebase bağlı: iki telefon gerçek zamanlı eşleşir.'
+    : 'Uyarı: FIREBASE_DB_URL boş. İki telefonun internette bağlanması için URL ekleyin.';
 }
 
 function show(id){['home','lobby','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
 function setPlayType(t){
   playType = t;
-  ['bot','local','online'].forEach(k=>document.getElementById('pt-'+k).classList.toggle('selected',k===t));
+  document.getElementById('pt-online').classList.toggle('selected',t==='online');
+  document.getElementById('pt-bot').classList.toggle('selected',t==='bot');
   document.getElementById('onlinePanel').classList.toggle('hidden',t!=='online');
-  document.getElementById('startBtn').textContent = t==='online' ? '🌐 ODAYA KATIL / BAŞLAT' : '⚔️ DÜELLOYU BAŞLAT';
-  setCoach('idle', t==='local' ? 'Yanındaki arkadaşınla sırayla kapışmaya hazır!' : t==='online' ? 'Oda kodunu paylaş, gerçek zamanlı bağlan.' : 'Bot rakibe karşı hızını test et.');
+  document.getElementById('startBtn').textContent = t==='online' ? '🌐 ODAYA GİR / EŞLEŞ' : '⚔️ BOT DÜELLOSU BAŞLAT';
 }
 function setMode(m){ mode = m; document.getElementById('tyt').classList.toggle('selected',m==='TYT'); document.getElementById('ayt').classList.toggle('selected',m==='AYT'); }
 function pickDeck(){ return [...(bank[mode]||[])].sort(()=>Math.random()-.5); }
-function createRoom(){ const code = Math.random().toString(36).substring(2,7).toUpperCase(); document.getElementById('roomInput').value = code; joinOnlineRoom(code, true); }
+function nick(){ return (document.getElementById('nickInput').value || '').trim() || 'Oyuncu'; }
 
-function startMatch(){
-  if(playType === 'online'){
-    const code = (document.getElementById('roomInput').value || '').trim().toUpperCase();
-    if(code.length < 3){ alert('En az 3 karakterli oda kodu girin.'); return; }
-    joinOnlineRoom(code, false); return;
-  }
-  qs = pickDeck(); resetBattleState();
-  document.getElementById('p1Label').textContent = playType==='local' ? ' Oyuncu 1' : ' Sen';
-  document.getElementById('p2Label').textContent = playType==='local' ? ' Oyuncu 2' : ' Bot Rakip';
-  show('battle'); setCoach('cheer', 'Düello başladı! Süre bitmeden şıkkı seç.'); render();
+function dbUrl(path){ return FIREBASE_DB_URL.replace(/\/+$/,'') + '/' + path + '.json'; }
+async function dbGet(path){ const r = await fetch(dbUrl(path)); return r.ok ? r.json() : null; }
+async function dbPut(path, data){ await fetch(dbUrl(path), { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); }
+async function dbPatch(path, data){ await fetch(dbUrl(path), { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); }
+
+function createRoom(){
+  const code = Math.random().toString(36).substring(2,7).toUpperCase();
+  document.getElementById('roomInput').value = code;
+  enterOnlineRoom(code, true);
 }
 
-function joinOnlineRoom(code, forceHost){
-  roomCode = code; isHost = forceHost;
+async function startMatch(){
+  if(playType === 'bot'){
+    qs = pickDeck(); i = 0; myScore = 0; peerScore = 0; myCorrect = 0;
+    document.getElementById('p1Label').textContent = ' ' + nick();
+    document.getElementById('p2Label').textContent = ' Bot Rakip';
+    show('battle'); setCoach('cheer', 'Bot düellosu başladı!'); render();
+    return;
+  }
+  const code = (document.getElementById('roomInput').value || '').trim().toUpperCase();
+  if(code.length < 3){ alert('En az 3 karakterli oda kodu girin.'); return; }
+  await enterOnlineRoom(code, false);
+}
+
+async function enterOnlineRoom(code, forceHost){
+  if(!FIREBASE_DB_URL){
+    alert('İki telefonun birbirine bağlanması için index.html içindeki FIREBASE_DB_URL alanına Firebase Realtime Database adresini yazmalısın.');
+    return;
+  }
+  roomCode = code; battleStarted = false;
+  const existing = await dbGet('rooms/' + code);
+  role = (forceHost || !existing || !existing.hostName) ? 'host' : 'guest';
+
+  if(role === 'host'){
+    await dbPut('rooms/' + code, {
+      mode,
+      status: 'waiting',
+      hostName: nick(),
+      guestName: '',
+      hostScore: 0,
+      guestScore: 0,
+      deck: pickDeck()
+    });
+  } else {
+    await dbPatch('rooms/' + code, { guestName: nick(), status: 'ready' });
+  }
+
   document.getElementById('roomCodeView').textContent = code;
-  document.getElementById('lobbyStatus').textContent = 'Odaya bağlanıldı. Rakip bekleniyor...';
-  document.getElementById('hostStartBtn').classList.add('hidden');
   show('lobby');
-  if(channel) channel.close();
-  channel = new BroadcastChannel('biozeka_room_' + code);
-  channel.onmessage = (ev) => {
-    const msg = ev.data || {};
-    if(msg.type === 'hello'){
-      document.getElementById('lobbyStatus').textContent = 'Rakip odaya katıldı!';
-      if(isHost) document.getElementById('hostStartBtn').classList.remove('hidden');
-      channel.postMessage({type:'welcome'});
-    } else if(msg.type === 'welcome'){
-      document.getElementById('lobbyStatus').textContent = 'Kurucuyla bağlanıldı. Başlaması bekleniyor...';
-    } else if(msg.type === 'start'){
-      qs = msg.qs; mode = msg.mode; resetBattleState();
-      document.getElementById('p1Label').textContent = ' Sen';
-      document.getElementById('p2Label').textContent = ' Online Rakip';
-      show('battle'); setCoach('cheer', 'Online rakip bağlandı, başarılar!'); render();
-    } else if(msg.type === 'score'){
-      p2 = msg.score; document.getElementById('ops').textContent = p2 + ' puan';
+  startPolling();
+}
+
+function startPolling(){
+  clearInterval(pollTimer);
+  const tick = async () => {
+    const room = await dbGet('rooms/' + roomCode);
+    if(!room) return;
+    mode = room.mode || mode;
+    document.getElementById('lobMode').textContent = mode;
+    document.getElementById('lobHostName').textContent = room.hostName || 'Kurucu';
+    document.getElementById('lobGuestName').textContent = room.guestName || 'Bekleniyor';
+    document.getElementById('lobbyStatus').textContent = room.guestName
+      ? (room.hostName + ' ve ' + room.guestName + ' odada!')
+      : 'Arkadaşının kendi telefonundan bu kodu girmesini bekle...';
+    document.getElementById('hostStartBtn').classList.toggle('hidden', !(role === 'host' && room.guestName));
+
+    if(room.status === 'playing' && Array.isArray(room.deck) && !battleStarted){
+      battleStarted = true;
+      qs = room.deck; i = 0; myScore = 0; peerScore = 0; myCorrect = 0;
+      document.getElementById('p1Label').textContent = ' ' + (role === 'host' ? (room.hostName||'Sen') : (room.guestName||'Sen'));
+      document.getElementById('p2Label').textContent = ' ' + (role === 'host' ? (room.guestName||'Arkadaşın') : (room.hostName||'Arkadaşın'));
+      show('battle'); setCoach('cheer', 'İki telefon bağlandı! En çok puanı alan kazanır.'); render();
+    } else if(battleStarted){
+      peerScore = role === 'host' ? (room.guestScore || 0) : (room.hostScore || 0);
+      document.getElementById('ops').textContent = peerScore + ' puan';
     }
   };
-  channel.postMessage({type:'hello'});
+  tick();
+  pollTimer = setInterval(tick, 1200);
 }
 
-function hostStartOnline(){
-  const deck = pickDeck(); channel.postMessage({type:'start', qs:deck, mode});
-  qs = deck; resetBattleState();
-  document.getElementById('p1Label').textContent = ' Sen';
-  document.getElementById('p2Label').textContent = ' Online Rakip';
-  show('battle'); setCoach('cheer', 'Oda başlatıldı!'); render();
+async function hostStartOnline(){
+  await dbPatch('rooms/' + roomCode, { status: 'playing', hostScore: 0, guestScore: 0 });
 }
-function leaveLobby(){ if(channel){ channel.close(); channel = null; } show('home'); }
-function resetBattleState(){ i = 0; p1 = 0; p2 = 0; p1Correct = 0; localTurn = 1; localPendingP1 = null; }
+
+function leaveLobby(){ clearInterval(pollTimer); pollTimer = null; battleStarted = false; show('home'); }
 
 function render(){
   done = false; secs = 20;
   const q = qs[i];
   document.getElementById('round').textContent = mode + ' • ' + (i+1) + '/' + qs.length;
-  document.getElementById('meta').textContent = 'BİYOLOJİ • ' + mode;
+  document.getElementById('meta').textContent = playType === 'online' ? ('ODA: ' + roomCode + ' • ' + mode) : ('BOT • ' + mode);
   document.getElementById('qt').textContent = q[0];
   document.getElementById('qp').style.width = (i/qs.length*100) + '%';
   document.getElementById('fb').classList.add('hidden');
   document.getElementById('next').classList.add('hidden');
-  document.getElementById('mys').textContent = p1 + ' puan';
-  document.getElementById('ops').textContent = p2 + ' puan';
-  document.getElementById('turnBadge').textContent = playType==='local' ? ('Sıra: Oyuncu ' + localTurn) : (playType==='online' ? ('Oda: ' + roomCode) : 'Solo');
+  document.getElementById('mys').textContent = myScore + ' puan';
+  document.getElementById('ops').textContent = peerScore + ' puan';
   const a = document.getElementById('answers'); a.innerHTML = '';
   q[1].forEach((v,j)=>{
     const b = document.createElement('button'); b.className = 'answer'; b.textContent = 'ABCD'[j] + ') ' + v;
@@ -329,37 +373,29 @@ function render(){
   ct = setInterval(()=>{ secs--; document.getElementById('clock').textContent = '⏱ ' + secs + ' sn'; if(secs <= 0) answer(-1); }, 1000);
 }
 
-function answer(choice){
+async function answer(choice){
   if(done) return;
-  const q = qs[i]; const gain = choice === q[2] ? (100 + secs * 2) : 0;
-  if(playType === 'local' && localTurn === 1){
-    localPendingP1 = { choice, gain }; localTurn = 2;
-    document.getElementById('turnBadge').textContent = 'Sıra: Oyuncu 2 (Gizli)';
-    document.getElementById('fb').textContent = 'Oyuncu 1 seçimini yaptı. Cihazı Oyuncu 2\'ye ver.';
-    document.getElementById('fb').classList.remove('hidden');
-    setCoach('idle', 'Şimdi sıra Oyuncu 2’de!');
-    return;
-  }
   done = true; clearInterval(ct);
+  const q = qs[i];
+  const gain = choice === q[2] ? (100 + secs * 2) : 0;
   [...document.querySelectorAll('.answer')].forEach((b,j)=>{
     b.disabled = true;
     if(j===q[2]) b.classList.add('correct'); else if(j===choice) b.classList.add('wrong');
   });
-  if(playType === 'local'){
-    p1 += localPendingP1.gain; p2 += gain;
-    if(localPendingP1.gain > 0) p1Correct++;
-    localTurn = 1; localPendingP1 = null;
-    setCoach(gain>0 ? 'cheer' : 'wrong', 'Tur tamamlandı!');
-    document.getElementById('fb').textContent = 'Doğru cevap: ' + q[1][q[2]] + '. ' + q[3];
-  } else {
-    p1 += gain; if(gain > 0) p1Correct++;
-    if(playType === 'bot' && Math.random() < .72) p2 += Math.random() < .4 ? 100 : 80;
-    else if(channel) channel.postMessage({type:'score', score:p1});
-    setCoach(gain>0 ? 'cheer' : 'wrong', gain>0 ? 'Harika, tam isabet!' : 'Bir sonraki soruda toparlarız.');
-    document.getElementById('fb').textContent = (gain>0 ? ('Doğru! +'+gain+' puan. ') : ('Doğru cevap: '+q[1][q[2]]+'. ')) + q[3];
+
+  myScore += gain;
+  if(gain > 0) myCorrect++;
+  setCoach(gain>0 ? 'cheer' : 'wrong', gain>0 ? ('+' + gain + ' puan! Arkadaşını geçmeye devam.') : 'Bu kaçtı, sonraki soruda yakala.');
+
+  if(playType === 'bot'){
+    if(Math.random() < .72) peerScore += Math.random() < .4 ? 100 : 80;
+  } else if(FIREBASE_DB_URL && roomCode){
+    await dbPatch('rooms/' + roomCode, role === 'host' ? { hostScore: myScore } : { guestScore: myScore });
   }
-  document.getElementById('mys').textContent = p1 + ' puan';
-  document.getElementById('ops').textContent = p2 + ' puan';
+
+  document.getElementById('mys').textContent = myScore + ' puan';
+  document.getElementById('ops').textContent = peerScore + ' puan';
+  document.getElementById('fb').textContent = (gain>0 ? ('Doğru! +'+gain+' puan. ') : ('Doğru cevap: '+q[1][q[2]]+'. ')) + q[3];
   document.getElementById('fb').classList.remove('hidden');
   document.getElementById('next').classList.remove('hidden');
   document.getElementById('next').textContent = i === qs.length - 1 ? 'Sonuçları gör' : 'Sonraki soru →';
@@ -367,16 +403,27 @@ function answer(choice){
 
 function next(){ if(i < qs.length - 1){ i++; setCoach('idle', 'Yeni soru geldi!'); render(); } else finish(); }
 
-function finish(){
-  const won = p1 >= p2;
-  if(playType !== 'local'){ if(won) stats.wins++; stats.points += p1; localStorage.setItem('biozeka_stats', JSON.stringify(stats)); syncMeta(); }
+async function finish(){
+  clearInterval(pollTimer);
+  if(playType === 'online' && FIREBASE_DB_URL && roomCode){
+    const room = await dbGet('rooms/' + roomCode);
+    if(room) peerScore = role === 'host' ? (room.guestScore || 0) : (room.hostScore || 0);
+  }
+  const won = myScore >= peerScore;
+  if(won) stats.wins++;
+  stats.points += myScore;
+  localStorage.setItem('biozeka_stats', JSON.stringify(stats));
+  syncMeta();
+
   const lv = Math.min(5, 1 + Math.floor(stats.points / 700));
   const names = ['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];
-  setCoach(won ? 'cheer' : 'idle', won ? 'Kampüste şampiyonluk senin!' : 'Güzel denemeydi, tekrar dene.');
+  setCoach(won ? 'cheer' : 'idle', won ? 'En yüksek puan sende, şampiyon!' : 'Arkadaşın bu turu önde bitirdi.');
   document.getElementById('ri').textContent = won ? '🏆' : '🎓';
-  document.getElementById('rt').textContent = won ? 'Düelloyu kazandın!' : 'Düello bitti';
-  document.getElementById('fm').textContent = p1; document.getElementById('fo').textContent = p2; document.getElementById('fc').textContent = p1Correct + '/' + qs.length;
+  document.getElementById('rt').textContent = myScore === peerScore ? 'Berabere!' : (won ? 'Sen Kazandın!' : 'Arkadaşın Kazandı!');
+  document.getElementById('rd').textContent = 'Aynı sorularda toplam puan karşılaştırıldı.';
+  document.getElementById('fm').textContent = myScore; document.getElementById('fo').textContent = peerScore; document.getElementById('fc').textContent = myCorrect + '/' + qs.length;
   document.getElementById('leagueName').textContent = names[lv];
+  battleStarted = false;
   show('result');
 }
 
