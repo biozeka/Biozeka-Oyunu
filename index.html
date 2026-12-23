@@ -12,37 +12,128 @@
 <section id="battle" class="hidden"><div class="row"><b id="round">TYT • 1/6</b><span class="timer" id="clock">⏱ 20 sn</span></div><div class="card"><div class="versus"><div><span class="avatar">🧑‍🎓</span><b> Sen</b><div class="muted" id="mys">0 puan</div></div><b style="color:#ffd166">VS</b><div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b> Rakip</b><div class="muted" id="ops">0 puan</div></div></div><div class="progress"><i id="qp"></i></div><div class="muted" id="meta">BİYOLOJİ • TYT</div><div class="q" id="qt"></div><div id="answers"></div><div id="fb" class="feedback hidden"></div><button class="primary hidden" id="next" onclick="next()">Sonraki soru →</button></div></section>
 <section id="result" class="hidden"><div class="card" style="text-align:center;padding:25px"><div style="font-size:52px" id="ri">🏆</div><h1 id="rt">Düelloyu kazandın!</h1><p class="muted" id="rd"></p><div class="stats"><div class="stat"><b id="fm">0</b><span>SENİN PUANIN</span></div><div class="stat"><b id="fo">0</b><span>RAKİP PUANI</span></div><div class="stat"><b id="fc">0</b><span>DOĞRU</span></div></div><h2 id="leagueName">Aday Öğrenci</h2><button class="primary" onclick="show('home')">YENİ DÜELLO</button></div></section><footer>BioZeka • Öğren, yarış, yüksel.</footer></main>
 <script>
-const bank={
-  TYT:[
-    ["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji birimidir."],
-    ["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."]
-  ],
-  AYT:[
-    ["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde olur."]
-  ]
-};
-let mode='TYT',qs=[],i=0,my=0,op=0,correct=0,done=false,mt,ct,wins=0,points=0,secs=20,extLoaded=false;
-async function loadExternalBank(){
-  if(extLoaded)return;
-  try{
-    const r=await fetch('./questions.json?v='+Date.now());
-    if(!r.ok)return;
-    const list=await r.json();
-    if(Array.isArray(list)&&list.length){
-      bank.TYT=list.map(x=>[x.q,x.options,x.answer,(x.topic||'')+' — Doğru şık: '+x.options[x.answer]]);
-      extLoaded=true;
-    }
-  }catch(e){}
+const bank = { TYT: [], AYT: [] };
+let mode = 'TYT', qs = [], i = 0, my = 0, op = 0, correct = 0, done = false, mt, ct, wins = 0, points = 0, secs = 20, loaded = false;
+
+async function loadBank() {
+  if (loaded) return;
+  try {
+    const r = await fetch('./questions.json?v=' + Date.now());
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const list = await r.json();
+    if (!Array.isArray(list) || !list.length) throw new Error('Bos JSON');
+    bank.TYT = list.map(x => [
+      x.q,
+      x.options,
+      Number(x.answer),
+      (x.topic ? x.topic + ' — ' : '') + 'Dogru sik: ' + x.options[Number(x.answer)]
+    ]);
+    bank.AYT = bank.TYT;
+    loaded = true;
+  } catch (e) {
+    alert('Sorular yuklenemedi: ' + e.message);
+  }
 }
-loadExternalBank();
-function shuffle(a){const c=[...a];for(let k=c.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[c[k],c[j]]=[c[j],c[k]];}return c;}
-function show(id){['home','matching','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));}
-function sel(){document.getElementById('tyt').classList.toggle('selected',mode==='TYT');document.getElementById('ayt').classList.toggle('selected',mode==='AYT');}
-async function match(){await loadExternalBank();show('matching');let n=0;mt=setInterval(()=>{n++;document.getElementById('mp').style.width=(n/3*100)+'%';if(n>=3){clearInterval(mt);start();}},400);}
-function start(){const pool=mode==='TYT'?bank.TYT:bank.AYT;qs=shuffle(pool).slice(0,Math.min(10,pool.length));i=0;my=0;op=0;correct=0;show('battle');render();}
-function render(){done=false;secs=20;let q=qs[i];document.getElementById('round').textContent=mode+' • '+(i+1)+'/'+qs.length;document.getElementById('qt').textContent=q[0];const box=document.getElementById('answers');box.innerHTML='';q[1].forEach((v,j)=>{let b=document.createElement('button');b.className='answer';b.textContent='ABCD'[j]+') '+v;b.onclick=()=>answer(j);box.appendChild(b);});document.getElementById('fb').classList.add('hidden');clearInterval(ct);ct=setInterval(()=>{secs--;document.getElementById('clock').textContent=secs+' sn';if(secs<=0)answer(-1);},1000);}
-function answer(choice){if(done)return;done=true;clearInterval(ct);let q=qs[i];[...document.querySelectorAll('.answer')].forEach((b,j)=>{if(j===q[2])b.classList.add('correct');else if(j===choice)b.classList.add('wrong');b.disabled=true;});const fb=document.getElementById('fb');fb.classList.remove('hidden');if(choice===q[2]){my+=100;correct++;fb.textContent='Doğru! '+q[3];}else{fb.textContent=(choice===-1?'Süre doldu. ':'Yanlış. ')+q[3];}op+=Math.random()<.6?100:0;document.getElementById('mys').textContent=my+' puan';document.getElementById('ops').textContent=op+' puan';setTimeout(next,1400);}
-function next(){if(i<qs.length-1){i++;render();}else finish();}
-function finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Biyoloji Çırağı','Laboratuvar Ustası','Hücre Fatihi','Genetik Şampiyonu'];document.getElementById('resTitle').textContent=won?'KAZANDIN!':'MAĞLUP';document.getElementById('resSub').textContent='Skorun: '+my+' • Rakip: '+op+' • Doğru: '+correct+'/'+qs.length;document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('league').innerHTML='<span>🏅</span><div><b>Seviye '+lv+' — '+names[lv-1]+'</b><div class="muted">Toplam puan: '+points+'</div></div>';show('result');}
- finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];document.getElementById('ri').textContent=won?'🏆':'🎓';document.getElementById('rt').textContent=won?'Düelloyu kazandın!':'Bu kez rakibin kazandı';document.getElementById('rd').textContent=won?'Kampüste adını duyurdun!':'Pes etme, tekrar yarış ve ligde yüksel.';document.getElementById('fm').textContent=my;document.getElementById('fo').textContent=op;document.getElementById('fc').textContent=correct+'/'+qs.length;document.getElementById('leagueName').textContent=names[lv];document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('rank').textContent=lv;show('result')}
+
+function shuffle(a) {
+  const c = [...a];
+  for (let k = c.length - 1; k > 0; k--) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [c[k], c[j]] = [c[j], c[k]];
+  }
+  return c;
+}
+
+function show(id) {
+  ['home', 'matching', 'battle', 'result'].forEach(x => document.getElementById(x).classList.toggle('hidden', x !== id));
+}
+
+function sel() {
+  document.getElementById('tyt').classList.toggle('selected', mode === 'TYT');
+  document.getElementById('ayt').classList.toggle('selected', mode === 'AYT');
+}
+
+async function match() {
+  await loadBank();
+  if (!bank.TYT.length) return;
+  show('matching');
+  let n = 0;
+  mt = setInterval(() => {
+    n++;
+    document.getElementById('mp').style.width = (n / 3 * 100) + '%';
+    if (n >= 3) {
+      clearInterval(mt);
+      start();
+    }
+  }, 400);
+}
+
+function start() {
+  const pool = mode === 'TYT' ? bank.TYT : bank.AYT;
+  qs = shuffle(pool).slice(0, Math.min(10, pool.length));
+  i = 0; my = 0; op = 0; correct = 0;
+  show('battle');
+  render();
+}
+
+function render() {
+  done = false; secs = 20;
+  const q = qs[i];
+  document.getElementById('round').textContent = mode + ' • ' + (i + 1) + '/' + qs.length;
+  document.getElementById('qt').textContent = q[0];
+  const box = document.getElementById('answers');
+  box.innerHTML = '';
+  q[1].forEach((v, j) => {
+    const b = document.createElement('button');
+    b.className = 'answer';
+    b.textContent = 'ABCD'[j] + ') ' + v;
+    b.onclick = () => answer(j);
+    box.appendChild(b);
+  });
+  document.getElementById('fb').classList.add('hidden');
+  clearInterval(ct);
+  ct = setInterval(() => {
+    secs--;
+    document.getElementById('clock').textContent = secs + ' sn';
+    if (secs <= 0) answer(-1);
+  }, 1000);
+}
+
+function answer(choice) {
+  if (done) return;
+  done = true; clearInterval(ct);
+  const q = qs[i];
+  [...document.querySelectorAll('.answer')].forEach((b, j) => {
+    if (j === q[2]) b.classList.add('correct');
+    else if (j === choice) b.classList.add('wrong');
+    b.disabled = true;
+  });
+  const fb = document.getElementById('fb');
+  fb.classList.remove('hidden');
+  if (choice === q[2]) { my += 100; correct++; fb.textContent = 'Dogru! ' + q[3]; }
+  else { fb.textContent = (choice === -1 ? 'Sure doldu. ' : 'Yanlis. ') + q[3]; }
+  op += Math.random() < 0.6 ? 100 : 0;
+  document.getElementById('mys').textContent = my + ' puan';
+  document.getElementById('ops').textContent = op + ' puan';
+  setTimeout(next, 1400);
+}
+
+function next() {
+  if (i < qs.length - 1) { i++; render(); }
+  else finish();
+}
+
+function finish() {
+  const won = my >= op;
+  if (won) wins++;
+  points += my;
+  const lv = Math.min(5, 1 + Math.floor(points / 700));
+  const names = ['Aday Ogrenci', 'Biyoloji Ciragi', 'Laboratuvar Ustasi', 'Hucre Fatihi', 'Genetik Sampiyonu'];
+  document.getElementById('resTitle').textContent = won ? 'KAZANDIN!' : 'MAGLUP';
+  document.getElementById('resSub').textContent = 'Skorun: ' + my + ' • Rakip: ' + op + ' • Dogru: ' + correct + '/' + qs.length;
+  document.getElementById('wins').textContent = wins;
+  document.getElementById('points').textContent = points;
+  document.getElementById('league').innerHTML = '<span>🏅</span><div><b>Seviye ' + lv + ' — ' + names[lv - 1] + '</b><div class="muted">Toplam puan: ' + points + '</div></div>';
+  show('result');
+}
 </script></body></html>
