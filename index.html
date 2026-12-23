@@ -102,7 +102,7 @@
       </div>
 
       <div id="onlinePanel" style="margin-top:10px">
-        <div class="muted" id="netHint">İki ayrı telefon için oda kodu kullanın.</div>
+        <div class="muted" id="netHint">Firebase bağlı: iki telefon gerçek zamanlı eşleşir.</div>
         <div class="roombox">
           <input id="nickInput" maxlength="14" placeholder="ADIN (Örn: Can)">
         </div>
@@ -126,7 +126,7 @@
     <div class="card" style="text-align:center;padding:24px">
       <div style="font-size:40px">🔑</div>
       <h1>Oda: <span id="roomCodeView" style="color:#35d6d0">-----</span></h1>
-      <p class="muted" id="lobbyStatus">Arkadaşının kendi telefonundan bu kodu girmesini bekle...</p>
+      <p class="muted" id="lobbyStatus">Eşinin kendi telefonundan bu kodu girmesini bekle...</p>
       <div class="stats">
         <div class="stat"><b id="lobHostName">Kurucu</b><span>OYUNCU 1</span></div>
         <div class="stat"><b id="lobGuestName">Bekleniyor</b><span>OYUNCU 2</span></div>
@@ -146,7 +146,7 @@
       <div class="versus">
         <div><span class="avatar">🧑‍🎓</span><b id="p1Label"> Sen</b><div class="muted" id="mys">0 puan</div></div>
         <b style="color:#ffd166">VS</b>
-        <div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b id="p2Label"> Arkadaşın</b><div class="muted" id="ops">0 puan</div></div>
+        <div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b id="p2Label"> Eşin</b><div class="muted" id="ops">0 puan</div></div>
       </div>
       <div class="progress"><i id="qp"></i></div>
       <div class="muted" id="meta">BİYOLOJİ • TYT</div>
@@ -164,271 +164,11 @@
       <p class="muted" id="rd"></p>
       <div class="stats">
         <div class="stat"><b id="fm">0</b><span>SENİN PUANIN</span></div>
-        <div class="stat"><b id="fo">0</b><span>ARKADAŞIN</span></div>
+        <div class="stat"><b id="fo">0</b><span>EŞİN</span></div>
         <div class="stat"><b id="fc">0</b><span>DOĞRU</span></div>
       </div>
       <h2 id="leagueName">Aday Öğrenci</h2>
       <button class="primary" onclick="show('home')">ANA MENÜ</button>
     </div>
   </section>
-  <footer>BioZeka • 2 Telefonlu Online Düello</footer>
-</main>
-
-<script>
-// İki farklı telefonun internette bağlanması için Firebase Realtime Database URL'ini gir:
-// Örnek: 'https://biozeka-duello-default-rtdb.europe-west1.firebasedatabase.app'
-const FIREBASE_DB_URL = '';
-
-const QUESTIONS_URL = './questions.json';
-const AVATAR_IMG_URL = './1798053121365.jpg';
-
-const FALLBACK_BANK = {
-  TYT: [
-    ["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji aktarım molekülüdür."],
-    ["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."],
-    ["Protein sentezinin gerçekleştiği organel hangisidir?",["Golgi","Lizozom","Ribozom","Sentrozom"],2,"Ribozomlar protein sentezler."],
-    ["Hücre zarından suyun geçişine ne ad verilir?",["Difüzyon","Aktif taşıma","Osmoz","Endositoz"],2,"Osmoz suyun yarı geçirgen zardan geçişidir."],
-    ["Kalıtsal bilgiyi taşıyan molekül hangisidir?",["RNA","DNA","ATP","Glikojen"],1,"DNA kalıtsal bilgiyi taşır."],
-    ["Prokaryot hücrelerde hangisi bulunmaz?",["Ribozom","Hücre zarı","Zarlı çekirdek","Sitoplazma"],2,"Prokaryotlarda zarla çevrili çekirdek yoktur."]
-  ],
-  AYT: [
-    ["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde gerçekleşir."],
-    ["DNA replikasyonunda yeni zinciri sentezleyen enzim hangisidir?",["DNA polimeraz","Ligaz","Helikaz","RNA polimeraz"],0,"DNA polimeraz yeni DNA zincirini oluşturur."],
-    ["Homolog kromozomlar mayozun hangi evresinde ayrılır?",["Profaz I","Metafaz I","Anafaz I","Telofaz II"],2,"Homolog kromozomlar Anafaz I'de ayrılır."],
-    ["Fotosentezde açığa çıkan oksijen hangi maddeden oluşur?",["CO₂","Glikoz","Su","RuBP"],2,"Oksijen suyun fotoliziyle oluşur."],
-    ["mRNA üzerindeki üçlü nükleotit dizisine ne denir?",["Antikodon","Kodon","Alel","Genom"],1,"mRNA üzerindeki üçlü baz dizisi kodondur."],
-    ["Depolarizasyon sırasında nörona hangi iyon girer?",["K⁺","Na⁺","Cl⁻","Mg²⁺"],1,"Sodyum iyonları hücre içine girer."]
-  ]
-};
-
-let bank = { TYT: [...FALLBACK_BANK.TYT], AYT: [...FALLBACK_BANK.AYT] };
-let playType = 'online', mode = 'TYT', qs = [], i = 0, myScore = 0, peerScore = 0, myCorrect = 0;
-let done = false, ct, secs = 20, roomCode = '', role = 'host', pollTimer = null, battleStarted = false;
-let stats = JSON.parse(localStorage.getItem('biozeka_stats') || '{"wins":0,"points":0}');
-
-function initAvatar(){
-  const stage = document.getElementById('coachStage');
-  const img = document.createElement('img');
-  img.className = 'coach-img coach-body';
-  img.alt = 'BioZeka Hoca';
-  img.src = AVATAR_IMG_URL + '?v=' + Date.now();
-  img.onerror = () => { stage.innerHTML = '<div class="coach-fallback coach-body">🧬</div>'; };
-  stage.innerHTML = '';
-  stage.appendChild(img);
-}
-
-function setCoach(state, text){
-  const wrap = document.getElementById('coachWrap');
-  wrap.classList.remove('anim-idle','anim-cheer','anim-wrong');
-  wrap.classList.add(state === 'cheer' ? 'anim-cheer' : state === 'wrong' ? 'anim-wrong' : 'anim-idle');
-  document.getElementById('coachText').textContent = text;
-}
-
-async function loadQuestions(){
-  syncMeta();
-  try {
-    const res = await fetch(QUESTIONS_URL + '?v=' + Date.now(), { cache: 'no-store' });
-    if(!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    bank = {
-      TYT: Array.isArray(data.TYT) && data.TYT.length ? data.TYT : FALLBACK_BANK.TYT,
-      AYT: Array.isArray(data.AYT) && data.AYT.length ? data.AYT : FALLBACK_BANK.AYT
-    };
-    document.getElementById('bankBadge').textContent = 'SORU: JSON';
-  } catch(e) {
-    document.getElementById('bankBadge').textContent = 'SORU: YEDEK';
-  }
-  syncMeta();
-}
-
-function syncMeta(){
-  const lv = Math.min(5, 1 + Math.floor(stats.points / 700));
-  document.getElementById('wins').textContent = stats.wins;
-  document.getElementById('points').textContent = stats.points;
-  document.getElementById('rank').textContent = lv;
-  document.getElementById('tytCount').textContent = bank.TYT.length + ' soru • Temel biyoloji';
-  document.getElementById('aytCount').textContent = bank.AYT.length + ' soru • İleri biyoloji';
-  document.getElementById('netHint').textContent = FIREBASE_DB_URL
-    ? 'Firebase bağlı: iki telefon gerçek zamanlı eşleşir.'
-    : 'Uyarı: FIREBASE_DB_URL boş. İki telefonun internette bağlanması için URL ekleyin.';
-}
-
-function show(id){['home','lobby','battle','result'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
-function setPlayType(t){
-  playType = t;
-  document.getElementById('pt-online').classList.toggle('selected',t==='online');
-  document.getElementById('pt-bot').classList.toggle('selected',t==='bot');
-  document.getElementById('onlinePanel').classList.toggle('hidden',t!=='online');
-  document.getElementById('startBtn').textContent = t==='online' ? '🌐 ODAYA GİR / EŞLEŞ' : '⚔️ BOT DÜELLOSU BAŞLAT';
-}
-function setMode(m){ mode = m; document.getElementById('tyt').classList.toggle('selected',m==='TYT'); document.getElementById('ayt').classList.toggle('selected',m==='AYT'); }
-function pickDeck(){ return [...(bank[mode]||[])].sort(()=>Math.random()-.5); }
-function nick(){ return (document.getElementById('nickInput').value || '').trim() || 'Oyuncu'; }
-
-function dbUrl(path){ return FIREBASE_DB_URL.replace(/\/+$/,'') + '/' + path + '.json'; }
-async function dbGet(path){ const r = await fetch(dbUrl(path)); return r.ok ? r.json() : null; }
-async function dbPut(path, data){ await fetch(dbUrl(path), { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); }
-async function dbPatch(path, data){ await fetch(dbUrl(path), { method:'PATCH', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data) }); }
-
-function createRoom(){
-  const code = Math.random().toString(36).substring(2,7).toUpperCase();
-  document.getElementById('roomInput').value = code;
-  enterOnlineRoom(code, true);
-}
-
-async function startMatch(){
-  if(playType === 'bot'){
-    qs = pickDeck(); i = 0; myScore = 0; peerScore = 0; myCorrect = 0;
-    document.getElementById('p1Label').textContent = ' ' + nick();
-    document.getElementById('p2Label').textContent = ' Bot Rakip';
-    show('battle'); setCoach('cheer', 'Bot düellosu başladı!'); render();
-    return;
-  }
-  const code = (document.getElementById('roomInput').value || '').trim().toUpperCase();
-  if(code.length < 3){ alert('En az 3 karakterli oda kodu girin.'); return; }
-  await enterOnlineRoom(code, false);
-}
-
-async function enterOnlineRoom(code, forceHost){
-  if(!FIREBASE_DB_URL){
-    alert('İki telefonun birbirine bağlanması için index.html içindeki FIREBASE_DB_URL alanına Firebase Realtime Database adresini yazmalısın.');
-    return;
-  }
-  roomCode = code; battleStarted = false;
-  const existing = await dbGet('rooms/' + code);
-  role = (forceHost || !existing || !existing.hostName) ? 'host' : 'guest';
-
-  if(role === 'host'){
-    await dbPut('rooms/' + code, {
-      mode,
-      status: 'waiting',
-      hostName: nick(),
-      guestName: '',
-      hostScore: 0,
-      guestScore: 0,
-      deck: pickDeck()
-    });
-  } else {
-    await dbPatch('rooms/' + code, { guestName: nick(), status: 'ready' });
-  }
-
-  document.getElementById('roomCodeView').textContent = code;
-  show('lobby');
-  startPolling();
-}
-
-function startPolling(){
-  clearInterval(pollTimer);
-  const tick = async () => {
-    const room = await dbGet('rooms/' + roomCode);
-    if(!room) return;
-    mode = room.mode || mode;
-    document.getElementById('lobMode').textContent = mode;
-    document.getElementById('lobHostName').textContent = room.hostName || 'Kurucu';
-    document.getElementById('lobGuestName').textContent = room.guestName || 'Bekleniyor';
-    document.getElementById('lobbyStatus').textContent = room.guestName
-      ? (room.hostName + ' ve ' + room.guestName + ' odada!')
-      : 'Arkadaşının kendi telefonundan bu kodu girmesini bekle...';
-    document.getElementById('hostStartBtn').classList.toggle('hidden', !(role === 'host' && room.guestName));
-
-    if(room.status === 'playing' && Array.isArray(room.deck) && !battleStarted){
-      battleStarted = true;
-      qs = room.deck; i = 0; myScore = 0; peerScore = 0; myCorrect = 0;
-      document.getElementById('p1Label').textContent = ' ' + (role === 'host' ? (room.hostName||'Sen') : (room.guestName||'Sen'));
-      document.getElementById('p2Label').textContent = ' ' + (role === 'host' ? (room.guestName||'Arkadaşın') : (room.hostName||'Arkadaşın'));
-      show('battle'); setCoach('cheer', 'İki telefon bağlandı! En çok puanı alan kazanır.'); render();
-    } else if(battleStarted){
-      peerScore = role === 'host' ? (room.guestScore || 0) : (room.hostScore || 0);
-      document.getElementById('ops').textContent = peerScore + ' puan';
-    }
-  };
-  tick();
-  pollTimer = setInterval(tick, 1200);
-}
-
-async function hostStartOnline(){
-  await dbPatch('rooms/' + roomCode, { status: 'playing', hostScore: 0, guestScore: 0 });
-}
-
-function leaveLobby(){ clearInterval(pollTimer); pollTimer = null; battleStarted = false; show('home'); }
-
-function render(){
-  done = false; secs = 20;
-  const q = qs[i];
-  document.getElementById('round').textContent = mode + ' • ' + (i+1) + '/' + qs.length;
-  document.getElementById('meta').textContent = playType === 'online' ? ('ODA: ' + roomCode + ' • ' + mode) : ('BOT • ' + mode);
-  document.getElementById('qt').textContent = q[0];
-  document.getElementById('qp').style.width = (i/qs.length*100) + '%';
-  document.getElementById('fb').classList.add('hidden');
-  document.getElementById('next').classList.add('hidden');
-  document.getElementById('mys').textContent = myScore + ' puan';
-  document.getElementById('ops').textContent = peerScore + ' puan';
-  const a = document.getElementById('answers'); a.innerHTML = '';
-  q[1].forEach((v,j)=>{
-    const b = document.createElement('button'); b.className = 'answer'; b.textContent = 'ABCD'[j] + ') ' + v;
-    b.onclick = () => answer(j); a.appendChild(b);
-  });
-  clearInterval(ct);
-  document.getElementById('clock').textContent = '⏱ ' + secs + ' sn';
-  ct = setInterval(()=>{ secs--; document.getElementById('clock').textContent = '⏱ ' + secs + ' sn'; if(secs <= 0) answer(-1); }, 1000);
-}
-
-async function answer(choice){
-  if(done) return;
-  done = true; clearInterval(ct);
-  const q = qs[i];
-  const gain = choice === q[2] ? (100 + secs * 2) : 0;
-  [...document.querySelectorAll('.answer')].forEach((b,j)=>{
-    b.disabled = true;
-    if(j===q[2]) b.classList.add('correct'); else if(j===choice) b.classList.add('wrong');
-  });
-
-  myScore += gain;
-  if(gain > 0) myCorrect++;
-  setCoach(gain>0 ? 'cheer' : 'wrong', gain>0 ? ('+' + gain + ' puan! Arkadaşını geçmeye devam.') : 'Bu kaçtı, sonraki soruda yakala.');
-
-  if(playType === 'bot'){
-    if(Math.random() < .72) peerScore += Math.random() < .4 ? 100 : 80;
-  } else if(FIREBASE_DB_URL && roomCode){
-    await dbPatch('rooms/' + roomCode, role === 'host' ? { hostScore: myScore } : { guestScore: myScore });
-  }
-
-  document.getElementById('mys').textContent = myScore + ' puan';
-  document.getElementById('ops').textContent = peerScore + ' puan';
-  document.getElementById('fb').textContent = (gain>0 ? ('Doğru! +'+gain+' puan. ') : ('Doğru cevap: '+q[1][q[2]]+'. ')) + q[3];
-  document.getElementById('fb').classList.remove('hidden');
-  document.getElementById('next').classList.remove('hidden');
-  document.getElementById('next').textContent = i === qs.length - 1 ? 'Sonuçları gör' : 'Sonraki soru →';
-}
-
-function next(){ if(i < qs.length - 1){ i++; setCoach('idle', 'Yeni soru geldi!'); render(); } else finish(); }
-
-async function finish(){
-  clearInterval(pollTimer);
-  if(playType === 'online' && FIREBASE_DB_URL && roomCode){
-    const room = await dbGet('rooms/' + roomCode);
-    if(room) peerScore = role === 'host' ? (room.guestScore || 0) : (room.hostScore || 0);
-  }
-  const won = myScore >= peerScore;
-  if(won) stats.wins++;
-  stats.points += myScore;
-  localStorage.setItem('biozeka_stats', JSON.stringify(stats));
-  syncMeta();
-
-  const lv = Math.min(5, 1 + Math.floor(stats.points / 700));
-  const names = ['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];
-  setCoach(won ? 'cheer' : 'idle', won ? 'En yüksek puan sende, şampiyon!' : 'Arkadaşın bu turu önde bitirdi.');
-  document.getElementById('ri').textContent = won ? '🏆' : '🎓';
-  document.getElementById('rt').textContent = myScore === peerScore ? 'Berabere!' : (won ? 'Sen Kazandın!' : 'Arkadaşın Kazandı!');
-  document.getElementById('rd').textContent = 'Aynı sorularda toplam puan karşılaştırıldı.';
-  document.getElementById('fm').textContent = myScore; document.getElementById('fo').textContent = peerScore; document.getElementById('fc').textContent = myCorrect + '/' + qs.length;
-  document.getElementById('leagueName').textContent = names[lv];
-  battleStarted = false;
-  show('result');
-}
-
-initAvatar();
-loadQuestions();
-</script>
-</body>
-</html>
+  
