@@ -1,3 +1,46 @@
+
+biozeka
+Biozeka-Oyunu
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Commit 409659e
+
+biozeka
+authored
+1 hour ago
+·
+·
+Verified
+Refactor game logic and question bank loading
+Refactor question bank loading and game logic for better clarity and functionality.
+main
+1 parent 
+a9fe3f5
+ commit 
+409659e
+1 file changed
+
++123
+-32
+Lines changed: 123 additions & 32 deletions
+File tree
+Filter files…
+index.html
+Search within code
+ 
+‎index.html‎
++123
+-32
+Lines changed: 123 additions & 32 deletions
+Original file line number	Diff line number	Diff line change
+@@ -12,37 +12,128 @@ <h2>Yarışma türünü seç</h2><div class="modes"><button class="mode selected
 <section id="battle" class="hidden"><div class="row"><b id="round">TYT • 1/6</b><span class="timer" id="clock">⏱ 20 sn</span></div><div class="card"><div class="versus"><div><span class="avatar">🧑‍🎓</span><b> Sen</b><div class="muted" id="mys">0 puan</div></div><b style="color:#ffd166">VS</b><div><span class="avatar" style="background:#a9c8ff">👩‍🎓</span><b> Rakip</b><div class="muted" id="ops">0 puan</div></div></div><div class="progress"><i id="qp"></i></div><div class="muted" id="meta">BİYOLOJİ • TYT</div><div class="q" id="qt"></div><div id="answers"></div><div id="fb" class="feedback hidden"></div><button class="primary hidden" id="next" onclick="next()">Sonraki soru →</button></div></section>
 <section id="result" class="hidden"><div class="card" style="text-align:center;padding:25px"><div style="font-size:52px" id="ri">🏆</div><h1 id="rt">Düelloyu kazandın!</h1><p class="muted" id="rd"></p><div class="stats"><div class="stat"><b id="fm">0</b><span>SENİN PUANIN</span></div><div class="stat"><b id="fo">0</b><span>RAKİP PUANI</span></div><div class="stat"><b id="fc">0</b><span>DOĞRU</span></div></div><h2 id="leagueName">Aday Öğrenci</h2><button class="primary" onclick="show('home')">YENİ DÜELLO</button></div></section><footer>BioZeka • Öğren, yarış, yüksel.</footer></main>
 <script>
@@ -22,7 +65,6 @@ async function loadExternalBank(){
       extLoaded=true;
 const bank = { TYT: [], AYT: [] };
 let mode = 'TYT', qs = [], i = 0, my = 0, op = 0, correct = 0, done = false, mt, ct, wins = 0, points = 0, secs = 20, loaded = false;
-
 async function loadBank() {
   if (loaded) return;
   try {
@@ -42,7 +84,6 @@ async function loadBank() {
     alert('Sorular yuklenemedi: ' + e.message);
   }
 }
-
 function shuffle(a) {
   const c = [...a];
   for (let k = c.length - 1; k > 0; k--) {
@@ -51,16 +92,13 @@ function shuffle(a) {
   }
   return c;
 }
-
 function show(id) {
   ['home', 'matching', 'battle', 'result'].forEach(x => document.getElementById(x).classList.toggle('hidden', x !== id));
 }
-
 function sel() {
   document.getElementById('tyt').classList.toggle('selected', mode === 'TYT');
   document.getElementById('ayt').classList.toggle('selected', mode === 'AYT');
 }
-
 async function match() {
   await loadBank();
   if (!bank.TYT.length) return;
@@ -88,7 +126,6 @@ function finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Ma
  finish(){let won=my>=op;if(won)wins++;points+=my;let lv=Math.min(5,1+Math.floor(points/700));let names=['Aday Öğrenci','Üniversite Öğrencisi','Araştırma Görevlisi','Akademisyen','Profesör','Biyoloji Efsanesi'];document.getElementById('ri').textContent=won?'🏆':'🎓';document.getElementById('rt').textContent=won?'Düelloyu kazandın!':'Bu kez rakibin kazandı';document.getElementById('rd').textContent=won?'Kampüste adını duyurdun!':'Pes etme, tekrar yarış ve ligde yüksel.';document.getElementById('fm').textContent=my;document.getElementById('fo').textContent=op;document.getElementById('fc').textContent=correct+'/'+qs.length;document.getElementById('leagueName').textContent=names[lv];document.getElementById('wins').textContent=wins;document.getElementById('points').textContent=points;document.getElementById('rank').textContent=lv;show('result')}
   }, 400);
 }
-
 function start() {
   const pool = mode === 'TYT' ? bank.TYT : bank.AYT;
   qs = shuffle(pool).slice(0, Math.min(10, pool.length));
@@ -96,7 +133,6 @@ function start() {
   show('battle');
   render();
 }
-
 function render() {
   done = false; secs = 20;
   const q = qs[i];
@@ -119,7 +155,6 @@ function render() {
     if (secs <= 0) answer(-1);
   }, 1000);
 }
-
 function answer(choice) {
   if (done) return;
   done = true; clearInterval(ct);
@@ -138,12 +173,10 @@ function answer(choice) {
   document.getElementById('ops').textContent = op + ' puan';
   setTimeout(next, 1400);
 }
-
 function next() {
   if (i < qs.length - 1) { i++; render(); }
   else finish();
 }
-
 function finish() {
   const won = my >= op;
   if (won) wins++;
