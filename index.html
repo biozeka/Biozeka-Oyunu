@@ -40,7 +40,6 @@
     .stat b{display:block;color:#ffd166;font-size:19px}
     .stat span{font-size:10px;color:#a8c1d0}
     .modes,.playtypes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .playtypes{grid-template-columns:1fr 1fr}
     .mode,.pt,.answer,.secondary{background:#092238;color:#effaff;border:1px solid #315b71;border-radius:13px;padding:11px;text-align:left;cursor:pointer}
     .pt{text-align:center;font-size:12px;font-weight:700}
     .mode.selected,.pt.selected{border:2px solid #35d6d0;background:#124155}
@@ -171,4 +170,25 @@
       <button class="primary" onclick="show('home')">ANA MENÜ</button>
     </div>
   </section>
-  
+  <footer>BioZeka • 2 Telefonlu Online Düello</footer>
+</main>
+
+<script>
+const FIREBASE_DB_URL = 'https://biozeka-duello-default-rtdb.firebaseio.com';
+
+const QUESTIONS_URL = './questions.json';
+const AVATAR_IMG_URL = './1798053121365.jpg';
+
+const FALLBACK_BANK = {
+  TYT: [
+    ["Canlıların enerji aktarımında kullandığı temel molekül hangisidir?",["ATP","DNA","Nişasta","Protein"],0,"ATP hücrenin temel enerji aktarım molekülüdür."],
+    ["Fotosentez ökaryot hücrelerde hangi organelde gerçekleşir?",["Mitokondri","Kloroplast","Ribozom","Lizozom"],1,"Fotosentez kloroplastta gerçekleşir."],
+    ["Protein sentezinin gerçekleştiği organel hangisidir?",["Golgi","Lizozom","Ribozom","Sentrozom"],2,"Ribozomlar protein sentezler."],
+    ["Hücre zarından suyun geçişine ne ad verilir?",["Difüzyon","Aktif taşıma","Osmoz","Endositoz"],2,"Osmoz suyun yarı geçirgen zardan geçişidir."],
+    ["Kalıtsal bilgiyi taşıyan molekül hangisidir?",["RNA","DNA","ATP","Glikojen"],1,"DNA kalıtsal bilgiyi taşır."],
+    ["Prokaryot hücrelerde hangisi bulunmaz?",["Ribozom","Hücre zarı","Zarlı çekirdek","Sitoplazma"],2,"Prokaryotlarda zarla çevrili çekirdek yoktur."]
+  ],
+  AYT: [
+    ["Krebs döngüsü ökaryotlarda nerede gerçekleşir?",["Sitoplazma","Mitokondri matriksi","Krista","Çekirdek"],1,"Krebs döngüsü mitokondri matriksinde gerçekleşir."],
+    ["DNA replikasyonunda yeni zinciri sentezleyen enzim hangisidir?",["DNA polimeraz","Ligaz","Helikaz","RNA polimeraz"],0,"DNA polimeraz yeni DNA zincirini oluşturur."],
+    ["Homolog kromozomlar mayozun hangi evresinde ayrılır?",["Profaz I","Metafaz I","Anafaz I","Telofaz II
